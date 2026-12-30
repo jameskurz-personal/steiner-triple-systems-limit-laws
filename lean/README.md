@@ -2,7 +2,7 @@
 
 **Author:** James Kurz (`james.kurz@gmail.com`, [ORCID 0009-0005-1784-7675](https://orcid.org/0009-0005-1784-7675)), Independent Researcher.
 
-This standalone Lean 4.37.0 package machine-checks the exact algebraic, real-analytic, and finite-combinatorial core of *Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws for Random Steiner Triple Systems*.
+This standalone Lean 4.37.0 package machine-checks the exact algebraic, real-analytic, and finite-combinatorial core of *Parallel Classes, Joint Gaussian Fluctuations, Higher-Order Cumulants, and 3-Uniform Maximum-Entropy Scaling for Random Steiner Triple Systems* (Sections 2–6).
 
 ## Explicit Scope Boundary
 

@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws for Random Steiner Triple Systems (Algebraic & Combinatorial Core)"
+  name: "Parallel Classes, Joint Gaussian Fluctuations, Higher-Order Cumulants, and 3-Uniform Maximum-Entropy Scaling for Random Steiner Triple Systems (Algebraic & Combinatorial Core)"
   description: >-
     Lean 4.37.0 companion module machine-checking the exact algebraic,
     real-analytic, and finite-combinatorial core of the random Steiner triple
@@ -24,10 +24,21 @@ project:
     the companion triangle-decomposition enumeration theorem
     (triangle-decompositions-nearly-complete-graphs).
   authors:
-    - James Kurz
+    - name: James Kurz
+      orcid: "0009-0005-1784-7675"
   responsible_maintainers:
-    - James Kurz
+    - name: James Kurz
+      email: james.kurz@gmail.com
+      orcid: "0009-0005-1784-7675"
   license: MIT
+
+status:
+  scope: "23 audited theorems covering the algebraic, real-analytic, and finite-combinatorial core; asymptotic probabilistic limit theorems remain paper-only"
+  sorry_count: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 
 classification:
   arxiv:
@@ -40,11 +51,11 @@ classification:
     - 05A16
 
 sources:
-  - title: "Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws for Random Steiner Triple Systems"
+  - title: "Parallel Classes, Joint Gaussian Fluctuations, Higher-Order Cumulants, and 3-Uniform Maximum-Entropy Scaling for Random Steiner Triple Systems"
     authors:
       - James Kurz
-    id: "sts-limit-laws-preprint"
+    id: "10.5281/zenodo.25776706"
     type: paper
-    location: "Companion repository https://github.com/jameskurz-personal/steiner-triple-systems-limit-laws (paper/ and lean/)"
+    location: "Zenodo Concept DOI https://doi.org/10.5281/zenodo.25776706, Hexagon https://hexagonmath.org/2612.11928, companion repository https://github.com/jameskurz-personal/steiner-triple-systems-limit-laws"
     relationship: partial_formalization
     author_endorsement: participated

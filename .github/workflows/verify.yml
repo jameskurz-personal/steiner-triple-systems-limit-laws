@@ -1,6 +1,6 @@
 # Runs the same verification scripts that a reader runs locally.
 #
-#   python      All 5 deterministic Python suites + formalization.yaml validation
+#   python      All 5 verify/*.py suites, scripts/verify_w5_sts1.py, scripts/verify_w4_sts2.py, and YAML check
 #   latex       Clean Tectonic build of paper/paper.tex (zero errors)
 #   lean        4-gate Lean 4.37.0 companion audit (hygiene, --wfail, leanchecker, axioms)
 name: Verify
@@ -20,17 +20,22 @@ concurrency:
 
 jobs:
   python:
-    name: Python verification suites
+    name: Python & C++ exact rational / CRT verification
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PyYAML
-        run: python3 -m pip install --quiet pyyaml
-      - name: Run deterministic Python suites and YAML check
+      - name: Install NumPy and PyYAML
+        run: python3 -m pip install --quiet numpy pyyaml
+      - name: Run full Python & C++ CRT suites and YAML check
+        env:
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          W4_CPP_THREADS: "2"
         run: ./verify_all.sh --python-only
 
   latex:

@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 companion module, or verification scripts, please cite this work as below. Code and Lean files are licensed under MIT; manuscript text, PDF, figures, and documentation are licensed under CC BY 4.0 (see LICENSE and paper/LICENSE.md)."
 type: software
-title: "Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws for Random Steiner Triple Systems"
-version: "1.0.0"
+title: "Parallel Classes, Joint Gaussian Fluctuations, Higher-Order Cumulants, and 3-Uniform Maximum-Entropy Scaling for Random Steiner Triple Systems"
+version: "2.0.0"
 date-released: "2026-12-30"
+doi: "10.5281/zenodo.25776706"
 authors:
   - family-names: "Kurz"
     given-names: "James"
@@ -11,33 +12,47 @@ authors:
     email: "james.kurz@gmail.com"
     orcid: "https://orcid.org/0009-0005-1784-7675"
 abstract: >-
-  Conditional on our companion asymptotic enumeration theorem for triangle
-  decompositions of nearly complete graphs TD(K_n \setminus F), proves four
-  limit laws for uniformly random labelled Steiner triple systems STS(n),
-  together with an unconditional log-asymptotic for pair-disjoint partitions
-  into triples: (1) multiplicative L^2 convergence of the number of parallel
-  classes around M = sqrt(3) e^{1/3} (n/(2 e^2))^{n/3} for n = 3 (mod 6);
-  (2) for each fixed 0 < delta < 1/200 and uniformly over 1 <= k <= n^delta,
-  L^2 concentration of ordered block-disjoint k-tuples of parallel classes
-  around M^k e^{-k(k-1)/3}, L^2 convergence of (X/M)^k to 1, and conditional
-  total-variation convergence of the full C(k,2)-dimensional pairwise
-  block-overlap vector to Pois(2/3)^{otimes C(k,2)} in probability; (3) a
-  joint multivariate central limit theorem with convergence of all fixed mixed
-  moments for any finite family of minimal linear triple systems; and (4) exact
-  sub-leading linear terms in means (O(n^{1/100}) error), variances, and
-  pairwise covariances (O(n^{14/25}) error), specializing to Pasch, mitre, and
-  6-cycle counts including Cov(P, M) = -n/4 + O(n^{14/25}) and vanishing linear
-  covariances with the 6-cycle. Includes a Lean 4.37.0 companion module
-  machine-checking the algebraic and finite-combinatorial core, five
-  deterministic Python verifiers, and C++ switching-chain code.
+  Establishes asymptotic limit laws, exact higher-order formal Pasch cumulants,
+  and unconditional 3-uniform maximum-entropy spectral identities for uniformly random
+  labelled Steiner triple systems STS(n). Conditional on our companion
+  triangle-decomposition enumeration theorem TD(K_n \setminus F), proves:
+  (1) multiplicative L^2 convergence of the parallel-class count around
+  M = sqrt(3) e^{1/3} (n/(2 e^2))^{n/3} for n = 3 (mod 6); (2) sharp growing-k
+  parallel-class packings all the way to k = o(n^{1/3}) (L^2 concentration of
+  D_k / (M^k e^{-k(k-1)/3}) and (X/M)^k to 1 and conditional C(k,2)-dimensional
+  TV overlap convergence to Pois(2/3)^{otimes C(k,2)}) together with the exact
+  cubic first moment -2k^3/(9n) + o(1) up to k <= n^{1/2-eps}; (3) a joint
+  multivariate CLT with convergence of all fixed mixed moments for minimal
+  configurations; and (4) exact linear means, variances, and pairwise
+  covariances to O(n^{14/25}). Unconditionally proves the second-order
+  partition-avoidance switching law, unique formal host expansion through
+  -62/9 m^4/n^6 with exact rational g_3 = 1/4 and deterministic 3-prime CRT
+  rational-zero certificate f_4 = 0, exact constancy of 3-uniform maximum-entropy
+  value on all STS(m) complements (m >= 7), Delta Tr(A^4) = 24 Delta P
+  implying anti-Pasch minimization of Tr(A^4), and the exact one-block Laurent
+  shift 3/n + 23/n^2 + 175/n^3 + O(n^-4).
 keywords:
   - Steiner triple systems
   - random designs
   - parallel classes
   - central limit theorem
   - Pasch configuration
-  - mitre
-  - switching method
+  - maximum-entropy edge scaling
+  - Chinese Remainder Theorem
   - Lean 4
 repository-code: "https://github.com/jameskurz-personal/steiner-triple-systems-limit-laws"
+url: "https://hexagonmath.org/2612.11928"
 license: "MIT"
+preferred-citation:
+  type: article
+  title: "Parallel Classes, Joint Gaussian Fluctuations, Higher-Order Cumulants, and 3-Uniform Maximum-Entropy Scaling for Random Steiner Triple Systems"
+  version: "2.0.0"
+  doi: "10.5281/zenodo.25776706"
+  url: "https://hexagonmath.org/2612.11928"
+  authors:
+    - family-names: "Kurz"
+      given-names: "James"
+      affiliation: "Independent Researcher"
+      email: "james.kurz@gmail.com"
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026

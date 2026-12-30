@@ -4,4 +4,4 @@ The manuscript (`paper/paper.pdf`, `paper/paper.tex`), figures (`assets/`), and 
 
 https://creativecommons.org/licenses/by/4.0/
 
-All Lean 4 companion source code (`lean/`), verification and simulation scripts (`verify/`, `verify_all.sh`, `lean/verify_all.sh`), and CI configuration (`.github/`) are licensed under the **MIT License** (see the root `LICENSE` file).
+All Lean 4 companion source code (`lean/`), exact rational/CRT verifiers (`scripts/`), verification and simulation scripts (`verify/`, `verify_all.sh`, `lean/verify_all.sh`), and CI configuration (`.github/`) are licensed under the **MIT License** (see the root `LICENSE` file).
