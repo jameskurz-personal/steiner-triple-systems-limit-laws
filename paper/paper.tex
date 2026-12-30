@@ -1,0 +1,1512 @@
+% Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws
+% for Random Steiner Triple Systems
+% Build: tectonic paper.tex
+\documentclass[10pt,a4paper]{article}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\/\do-\do\_\do\.\do\~}
+\hypersetup{
+  pdfauthor={James Kurz},
+  pdftitle={Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws for Random Steiner Triple Systems}
+}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\arabic{maintheorem}}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\TD}{\mathrm{TD}}
+\newcommand{\STS}{\mathrm{STS}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calS}{\mathcal{S}}
+
+\title{\Large\bfseries Parallel Classes, Joint Gaussian Fluctuations,\\
+and Second-Order Covariance Laws for\\
+Random Steiner Triple Systems}
+
+\author{James Kurz\thanks{Independent Researcher. Email: \texttt{james.kurz@gmail.com}. ORCID: \href{https://orcid.org/0009-0005-1784-7675}{0009-0005-1784-7675}. Companion Lean~4.37.0 algebraic core (\texttt{lean/}), deterministic Python verifiers, and C++ Markov-chain code (\texttt{verify/}) are bundled with this manuscript.}}
+
+\date{December 2026}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\allowdisplaybreaks
+\emergencystretch=2.5em
+\hbadness=2500
+\raggedbottom
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove four asymptotic limit laws for a uniformly random labelled Steiner triple system $\calS \in \STS(n)$ of admissible order $n \equiv 1, 3 \pmod{6}$, conditional on our companion asymptotic enumeration theorem for triangle decompositions of nearly complete graphs $\TD(K_n \setminus F)$ (Lean-formalized, not yet externally human-refereed) and its supporting packing and palette estimates, together with an unconditional log-asymptotic for pair-disjoint partitions of $[n]$ into triples.
+
+First, for $n \equiv 3 \pmod{6}$, let $X(\calS)$ count parallel classes (perfect matchings of $r = n/3$ vertex-disjoint triples) in $\calS$, and set $M := \sqrt{3}\,\ee^{1/3}\bigl(n/(2\ee^2)\bigr)^{r}$. Complementing the resolvability theorem of Bao, Chen, and Fan (\texttt{arXiv:2612.30939}), we prove that $X(\calS)/M \to 1$ in $L^2$. Extending this to growing packings, let $D_k(\calS)$ count ordered $k$-tuples of pairwise block-disjoint parallel classes in $\calS$. For each fixed $0 < \delta < 1/200$, uniformly over integers $1 \le k \le n^\delta$, both $D_k(\calS)/\bigl(M^k \ee^{-k(k-1)/3}\bigr)$ and $(X(\calS)/M)^k$ converge to $1$ in $L^2$ (giving $D_k(\calS)/X(\calS)^k = (1 + o_\Prob(1))\ee^{-k(k-1)/3}$ even on this rare event), and the conditional law of the full $\binom{k}{2}$-dimensional pairwise block-overlap vector of $k$ independent uniform parallel classes in $\calS$ converges in probability in total variation to $\mathrm{Pois}(2/3)^{\otimes \binom{k}{2}}$. Unconditionally, for $k$ independent uniform partitions of $[n]$ into triples ($3 \mid n$), the pair-disjointness probability $p_k$ satisfies $\log p_k = -k(k-1) - k(k-1)(2k+3)/(3n) + O(k^4/n^2)$ uniformly for $1 \le k = o(n)$.
+
+Second, for any fixed finite family of pairwise non-isomorphic \emph{minimal} linear triple systems $H_1, \dots, H_d$ ($b_i \ge 2$ blocks covering $v_i = b_i + 2$ points, with every proper subset of $s \ge 2$ blocks covering at least $s + 3$ points), let $Y_i(\calS)$ count unordered copies of $H_i$ in $\calS$, let $a_i = |\Aut(H_i)|$, and set $c_i = \sum_{x \in V(H_i)} r_{H_i}(x)^2 - t_3(\partial H_i) - \binom{v_i}{2}$ and $m_i = (n^2 + c_i n)/a_i$. Via a restricted factorial-moment placement process (invoking $\TD$ once at termination) paired with a homogeneous signed alternating-path contraction on residual packings and a random-reserve transfer, the standardized vector $\bigl((Y_i - m_i)/n\bigr)_{i=1}^d$ converges jointly in distribution and in every fixed mixed moment to independent centered Gaussian random variables of variances $1/a_i$.
+
+Third, refining the packing local law by a switch-invariant quadratic correction, proving an explicit $O(1/k)$ palette variance rate, and extrapolating a $1{,}200$-group reserve by fixed-scale Lagrange interpolation, we determine the sub-leading linear terms in means, variances, and pairwise covariances with a power-saving remainder:
+\[
+  \Exp[Y_H] = \frac{n^2 + c_H n}{a_H} + O(n^{1/100}), \qquad
+  \Var(Y_H) = \frac{n^2 + (c_H + \xi_H)n}{a_H} + O(n^{14/25}),
+\]
+and $\Cov(Y_H, Y_J) = (\xi_{H,J}/a_J)\,n + O(n^{14/25})$ for non-isomorphic $H, J$, where $\xi_{H,J}$ is a closed finite invariant whose normalized form $\xi_{H,J}/a_J$ is identically symmetric in $H$ and $J$. Specializing to Pasch configurations ($P$), mitres ($M$), and $6$-cycles ($C_6$) yields $\Exp[P] = (n^2+n)/24 + O(n^{1/100})$, $\Var(P) = (n^2+3n)/24 + O(n^{14/25})$, $\Exp[M] = (n^2+n)/12 + O(n^{1/100})$, $\Var(M) = (n^2+2n)/12 + O(n^{14/25})$, $\Exp[C_6] = (n^2+2n)/12 + O(n^{1/100})$, $\Var(C_6) = (n^2+2n)/12 + O(n^{14/25})$, $\Cov(P, M) = -n/4 + O(n^{14/25})$, and vanishing linear covariances $\Cov(P, C_6), \Cov(M, C_6) = O(n^{14/25})$.
+
+We accompany the proofs with exact labelled census values for $n \le 19$, two independent multi-core C++ triple-switching Markov-chain datasets totaling $1.168$~billion retained systems (including an out-of-sample $6$-cycle test across $n \in \{21, 27, 33, 45, 63, 93\}$), five deterministic Python verifiers, and a Lean~4.37.0 companion module (\texttt{STSLimitLaws}, $23$ audited theorems, zero \texttt{sorry}, standard axioms only) machine-checking the exact algebraic and finite-combinatorial core.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% =============================================================================
+
+\subsection{Background and context}
+
+A \emph{Steiner triple system} of order $n$, denoted $\STS(n)$, is a collection of $n(n-1)/6$ unordered $3$-element subsets (blocks) of $[n] = \{1, \dots, n\}$ such that every unordered pair of distinct points lies in a unique block. By Kirkman's theorem~\cite{Kirkman1847}, $\STS(n)$ is nonempty if and only if $n$ is \emph{admissible}, meaning $n \equiv 1$ or $3 \pmod{6}$. Throughout this paper, all limits are taken along admissible orders (and along $n \equiv 3 \pmod{6}$ for parallel classes), $\calS \in \STS(n)$ denotes a uniformly random labelled Steiner triple system, copies of a configuration are counted as unordered block sets without any induced condition, $(x)_j = x(x-1)\cdots(x-j+1)$ is the falling factorial, $\partial U$ is the simple graph of all pairs covered by a triple set $U$, and $t_3(G)$ counts unordered triangles in a graph $G$. All logarithms are natural.
+
+Following the asymptotic enumeration of $\log|\STS(n)|$ by Linial--Luria~\cite{LinialLuria2013} and Keevash~\cite{Keevash2018}, the probabilistic theory of random Steiner triple systems has developed rapidly along two fronts: global spanning substructures and local sparse configurations.
+
+On the global side, Kwan~\cite{Kwan2020} proved that almost every $\STS(n)$ ($n \equiv 3 \pmod{6}$) contains a \emph{parallel class} (a perfect matching of $n/3$ pairwise disjoint triples), and Ferber--Kwan~\cite{FerberKwan2020} conjectured that almost every such $\STS(n)$ is \emph{resolvable} (its blocks can be partitioned into $(n-1)/2$ parallel classes, forming a Kirkman triple system). Recently, Bao, Chen, and Fan~\cite{BaoChenFan2026} (\texttt{arXiv:2612.30939}, December 2026) proved the Ferber--Kwan resolvability conjecture via absorption and randomized rounding. Their theorem establishes existence of a full resolution with high probability. By contrast, determining the sharp asymptotic number of parallel classes and of pairwise block-disjoint $k$-tuples of parallel classes in a typical $\STS(n)$, and establishing the joint distribution of their pairwise block overlaps in growing dimension $k \le n^\delta$, requires uniform control over all overlap configurations simultaneously.
+
+On the local side, a \emph{linear triple system} $H$ has at most one triple on each pair of points. Its \emph{excess} is $v(H) - b(H)$, where $b(H)$ is the number of blocks and $v(H)$ is the number of covered points. A linear triple system with $b \ge 2$ blocks covering $v = b + 2$ points is called \emph{minimal} (or a minimal sparse configuration) if every proper subset of $s \ge 2$ blocks covers at least $s + 3$ points. Standard examples include the \emph{Pasch configuration} ($b = 4, v = 6, |\Aut| = 24$), the \emph{mitre} ($b = 5, v = 7, |\Aut| = 12$), and the \emph{$6$-cycle} ($b = 6, v = 8, |\Aut| = 12$). Under the naive heuristic that $b$ compatible triples appear independently with probability $n^{-b}$, a minimal configuration has expected count $(n)_v / (a_H n^b) \sim n^2 / a_H$. Establishing rigorous asymptotics even for the Pasch count $P(\calS)$ proved subtle: Simkin~\cite{SimkinPasch} established the typical lower bound $\Exp[P] \ge (1 - o(1))n^2/24$, Kwan--Sah--Sawhney~\cite{KwanSahSawhney2022} and Kwan--Sah--Sawhney--Simkin~\cite{KwanSahSawhneySimkin2024} studied large deviations in Latin squares and high-girth Steiner triple systems, Kwan and Pham~\cite{KwanPham2026} (\texttt{arXiv:2610.10233}, October 2026) proved the sharp anti-Pasch lower-tail large deviation $\Prob(P(\calS) = 0) = \exp(-n^2/24 + o(n^2))$ while noting that even the matching expectation upper bound was open, and Kopfov\'a, Kwan, Montgomery, and Petrova~\cite{KopfovaKwanMontgomeryPetrova2026} (\texttt{arXiv:2611.24564}, November 2026) established asymptotic configuration probabilities for random Latin squares while reserving Steiner systems for future work.
+
+In an earlier note, we proved an unconditional logarithmic-precision mean and concentration theorem for Pasch counts ($\Exp[P] = n^2/24 + O(n^2/\log n)$) using only linear-error enumeration. The present paper supersedes that earlier work: using our companion asymptotic enumeration theorem for triangle decompositions of nearly complete graphs $\TD(K_n \setminus F)$~\cite{KurzTD2026} together with its internal packing and palette machinery, we establish the multiplicative $L^2$ count of parallel classes, the growing-$k$ parallel-class packing law and growing-dimensional total-variation overlap law (alongside an unconditional second-order log-asymptotic for pair-disjoint partitions into triples), the joint multivariate central limit theorem with convergence of all mixed moments for arbitrary finite lists of minimal configurations, and the sharp sub-leading linear terms in means, variances, and pairwise covariances.
+
+\subsection{Statements of the main results}
+
+Theorems~\ref{thm:parallel} and~\ref{thm:parallel-growing-k} (as well as the distributional convergence in Theorem~\ref{thm:clt}) depend only on the imported $\TD(K_n \setminus F)$ enumeration formula (Proposition~\ref{prop:td}) of~\cite{KurzTD2026}, whereas the mixed-moment part of Theorem~\ref{thm:clt}, Theorem~\ref{thm:second-order}, and Corollary~\ref{cor:explicit} additionally use the packing/palette propositions and paper-only Lemmas~4.10 and~6.6 of~\cite{KurzTD2026} (see Remark~\ref{rem:conditional} and Section~\ref{sec:inputs}); the companion partition-avoidance estimate (Proposition~\ref{prop:partition-avoid}) is unconditional.
+
+\begin{maintheorem}[Multiplicative $L^2$ law for parallel classes]
+\label{thm:parallel}
+For admissible orders $n \equiv 3 \pmod{6}$, let $X(\calS)$ denote the number of parallel classes in a uniformly random labelled $\calS \in \STS(n)$. Then
+\begin{equation}
+  \Exp[X(\calS)] \;=\; \bigl(1 + o(1)\bigr)\sqrt{3}\,\ee^{1/3}\left(\frac{n}{2\ee^2}\right)^{n/3},
+  \qquad
+  \frac{X(\calS)}{\sqrt{3}\,\ee^{1/3}\bigl(n/(2\ee^2)\bigr)^{n/3}} \;\xrightarrow{\;L^2\;}\; 1.
+  \label{eq:parallel-L2}
+\end{equation}
+In particular, $\Var(X(\calS)) = o\bigl((\Exp[X(\calS)])^2\bigr)$, and almost every $\STS(n)$ has $(1 + o(1))\sqrt{3}\,\ee^{1/3}(n/(2\ee^2))^{n/3}$ parallel classes.
+\end{maintheorem}
+
+Theorem~\ref{thm:parallel} complements Bao--Chen--Fan~\cite{BaoChenFan2026}: while~\cite{BaoChenFan2026} shows that the blocks of a typical $\STS(n)$ can be partitioned into $(n-1)/2$ parallel classes, Theorem~\ref{thm:parallel} determines the total number of parallel classes up to a multiplicative factor $1 + o(1)$ in $L^2$. The proof proceeds by a direct second-moment calculation across all overlaps $0 \le j \le n/3$ (including $n/3 - j = o(n)$ and the diagonal $j = n/3$), where the degree-squared, quadratic, pair-exclusion, and common-block effects combine into the limiting product $\ee^{4/3}\cdot \ee^{-2}\cdot \ee^{2/3} = 1$.
+
+Our second theorem extends Theorem~\ref{thm:parallel} to growing tuples of parallel classes, determining both the sharp count of block-disjoint $k$-tuples and the joint distribution of all $\binom{k}{2}$ pairwise block overlaps in total variation. Set
+\begin{equation}
+  M \;:=\; \sqrt{3}\,\ee^{1/3}\left(\frac{n}{2\ee^2}\right)^{n/3},
+  \qquad \lambda \;:=\; \frac{2}{3},
+  \label{eq:M-lambda-def}
+\end{equation}
+and write $D_k = D_k(\calS)$ for the number of ordered $k$-tuples $(C_1, \dots, C_k)$ of pairwise block-disjoint parallel classes in $\calS$.
+
+\begin{maintheorem}[Growing-$k$ parallel-class packings and overlap law]
+\label{thm:parallel-growing-k}
+Let $n \equiv 3 \pmod{6}$, and assume Proposition~\ref{prop:td} (\texttt{TD v2.1},~\cite{KurzTD2026}). Fix a constant $0 < \delta < 1/200$. Uniformly over integers $1 \le k \le n^\delta$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+  \item Both the block-disjoint $k$-tuple count and the $k$-th power of $X(\calS)$ concentrate in $L^2$:
+  \begin{equation}
+    \frac{D_k(\calS)}{M^k \ee^{-k(k-1)/3}} \;\xrightarrow{\;L^2\;}\; 1,
+    \qquad
+    \left(\frac{X(\calS)}{M}\right)^{\!k} \;\xrightarrow{\;L^2\;}\; 1.
+    \label{eq:growing-k-L2}
+  \end{equation}
+  In particular, $D_k(\calS) / X(\calS)^k = \bigl(1 + o_\Prob(1)\bigr)\,\ee^{-k(k-1)/3}$.
+  \item Conditioned on $\calS$, draw $k$ parallel classes $C_1, \dots, C_k$ independently and uniformly with replacement from $\calS$ (defining the conditional law arbitrarily on the vanishing-probability event $X(\calS) = 0$), and let $\mathbf{O}(\calS) := \bigl(|C_a \cap C_b|\bigr)_{1 \le a < b \le k}$ be their pairwise block-overlap vector. Then the conditional distribution of $\mathbf{O}(\calS)$ given $\calS$ converges in probability in total variation to $\mathrm{Pois}(\lambda)^{\otimes \binom{k}{2}}$:
+  \begin{equation}
+    d_{\mathrm{TV}}\!\left(\mathcal{L}\bigl(\mathbf{O}(\calS) \mid \calS\bigr),\;
+    \mathrm{Pois}(2/3)^{\otimes \binom{k}{2}}\right) \;\xrightarrow{\;\Prob\;}\; 0.
+    \label{eq:growing-k-tv}
+  \end{equation}
+\end{enumerate}
+\end{maintheorem}
+
+The case $k = 1$ of~\eqref{eq:growing-k-L2} recovers Theorem~\ref{thm:parallel}. For growing $k$, the ratio $D_k/X^k = (1 + o_\Prob(1))\ee^{-k(k-1)/3}$ gives a relative estimate even on the exponentially rare event of pairwise block-disjointness, and~\eqref{eq:growing-k-tv} controls the entire $\binom{k}{2}$-dimensional overlap law simultaneously in total variation. Two structural points merit attention. First, the fixed-exponent hypothesis $0 < \delta < 1/200$ is dictated by Proposition~\ref{prop:td}(ii), which requires a fixed $\alpha < 1/200$ (the proof fixes $\alpha \in (\delta, 1/200)$); Theorem~\ref{thm:parallel-growing-k} does not automatically cover every sequence $k = o(n^{1/200})$. Second, the proof uses the explicit expression $M$ in~\eqref{eq:M-lambda-def}, whose Stirling discrepancy is $O(k/n)$ in the logarithm; an unquantified $(1 + o(1))$ estimate for $\Exp[X]$ could not be raised to the $k$-th power.
+
+As an unconditional companion proved independently by two-triple switching (Proposition~\ref{prop:partition-avoid}), if $k$ uniform partitions of $[n]$ into triples ($3 \mid n$) are sampled independently, then the probability $p_k$ that no unordered pair of points appears twice satisfies
+\[
+  \log p_k \;=\; -k(k-1) - \frac{k(k-1)(2k+3)}{3n} + O\!\left(\frac{k^4}{n^2}\right)
+\]
+uniformly for $1 \le k = o(n)$. This yields a relative asymptotic for $1 \le k = o(\sqrt{n})$, showing that $p_k / \ee^{-k(k-1)} \to 1$ when $k = o(n^{1/3})$ and $p_k / \ee^{-k(k-1)} \to \ee^{-2a^3/3}$ when $k \sim a n^{1/3}$ ($a > 0$).
+
+To state the local limit theorems, let $\calH = (H_1, \dots, H_d)$ be any fixed finite list of pairwise non-isomorphic linear triple systems, where each $H_i$ has $b_i \ge 2$ blocks covering $v_i = b_i + 2$ points and satisfies the \emph{minimality condition}: every proper subcollection of $s \ge 2$ blocks of $H_i$ covers at least $s + 3$ points. Write $a_i := |\Aut(H_i)|$, let $r_{H_i}(x)$ denote the block degree (repetition count) of vertex $x$ in $H_i$, and define
+\begin{equation}
+  c_H \;:=\; \sum_{x \in V(H)} r_H(x)^2 - t_3(\partial H) - \binom{v_H}{2},
+  \qquad
+  m_H \;:=\; \frac{n^2 + c_H n}{a_H}.
+  \label{eq:cH-mH}
+\end{equation}
+Write $Y_i = Y_{H_i}(\calS)$ for the number of unordered copies of $H_i$ in $\calS$, and $m_i = m_{H_i}$. (Repeated isomorphism types would count identical random variables; a single block, if admitted as a vacuous case, has deterministic count $n(n-1)/6$.)
+
+\begin{maintheorem}[Joint multivariate CLT and convergence of all mixed moments]
+\label{thm:clt}
+For any fixed finite list $(H_1, \dots, H_d)$ of pairwise non-isomorphic minimal linear triple systems,
+\begin{equation}
+  \left(\frac{Y_i(\calS) - m_i}{n}\right)_{i=1}^d \;\xrightarrow{\;d\;}\; (Z_1, \dots, Z_d),
+  \label{eq:joint-clt}
+\end{equation}
+where $Z_1, \dots, Z_d$ are independent centered Gaussian random variables with $\Var(Z_i) = 1/a_i$. Moreover, every fixed mixed moment converges: for every tuple of nonnegative integers $(\alpha_1, \dots, \alpha_d)$,
+\begin{equation}
+  \Exp\!\left[\prod_{i=1}^d \left(\frac{Y_i(\calS) - m_i}{n}\right)^{\alpha_i}\right]
+  \;\longrightarrow\; \prod_{i=1}^d \Exp[Z_i^{\alpha_i}].
+  \label{eq:mixed-moments}
+\end{equation}
+Equivalently, after subtracting the exact means $\Exp[Y_i]$ and dividing by the standard deviations $\sqrt{\Var(Y_i)}$, the standardized vector converges in distribution and in all fixed mixed moments to a standard $d$-dimensional Gaussian $N(0, I_d)$.
+\end{maintheorem}
+
+Theorem~\ref{thm:clt} implies in particular that $\Var(Y_i) = n^2/a_i + o(n^2)$ and $\Cov(Y_i, Y_j) = o(n^2)$ for $i \ne j$. Our fourth theorem determines the next asymptotic order: the exact linear terms in the mean, variance, and pairwise covariance of arbitrary minimal configurations, with an explicit power-saving remainder $O(n^{14/25})$.
+
+For any minimal configuration $H$ with pair graph $G = \partial H$ and neighborhood sets $G_x = N_G(x)$, define the finite structural invariants
+\begin{equation}
+  E_H := \sum_{x \in V(H)} \binom{r_H(x)}{2}, \quad
+  L_H := t_3(G) - b_H, \quad
+  Z_H := \sum_{t \in H} \Bigl|\bigcap_{x \in t} G_x\Bigr|,
+  \label{eq:ELZ-def}
+\end{equation}
+and the normalized parameters $q_H := \frac{2E_H}{3b_H}$, $l_H := \frac{L_H}{b_H}$, $z_H := \frac{Z_H}{b_H}$, and $\mu_H := \frac{6b_H}{a_H}$. For any two (not necessarily distinct) minimal configurations $H$ and $J$, define the normalized minimal-overlap injection count
+\begin{equation}
+  A_{H,J} \;:=\; \frac{1}{a_H} \sum_{\substack{I \subsetneq H,\; |I| \ge 2 \\ |V(I)| = |I| + 3}}
+  \sum_{\pi : V(I) \hookrightarrow V(J)}
+  \one_{\{\pi(I) \subset J\}}
+  \prod_{e \in \partial(H \setminus I)[V(I)]} \one_{\{\pi(e) \notin \partial J\}},
+  \label{eq:AHJ-def}
+\end{equation}
+write $A_H := A_{H,H}$, and define
+\begin{equation}
+  \xi_{H,J} \;:=\; A_{H,J} + \mu_H\bigl(-2 q_H E_J + 2 l_H L_J - z_H Z_J\bigr),
+  \qquad
+  \xi_H \;:=\; \xi_{H,H}.
+  \label{eq:xi-def}
+\end{equation}
+
+\begin{maintheorem}[Second-order means, linear variances, and pairwise covariances]
+\label{thm:second-order}
+For any minimal linear triple systems $H$ and $J$ (with $H \not\cong J$ in the covariance statement),
+\begin{align}
+  \Exp[Y_H] &\;=\; \frac{n^2 + c_H n}{a_H} + O\!\left(n^{1/100}\right),
+  \label{eq:mean-sharp} \\
+  \Var(Y_H) &\;=\; \frac{n^2 + (c_H + \xi_H) n}{a_H} + O\!\left(n^{14/25}\right),
+  \label{eq:var-sharp} \\
+  \Cov(Y_H, Y_J) &\;=\; \frac{\xi_{H,J}}{a_J}\, n + O\!\left(n^{14/25}\right).
+  \label{eq:cov-sharp}
+\end{align}
+Moreover, the linear covariance coefficient is identically symmetric in $H$ and $J$:
+\begin{equation}
+  \frac{\xi_{H,J}}{a_J} \;=\; \frac{N_{H,J} - 8 E_H E_J + 12 L_H L_J - 6 Z_H Z_J}{a_H a_J} \;=\; \frac{\xi_{J,H}}{a_H},
+  \label{eq:cov-symm}
+\end{equation}
+where $N_{H,J} = a_H A_{H,J} = a_J A_{J,H}$ counts pairs of compatible copies of $H$ and $J$ sharing a proper subset of $s \ge 2$ blocks on $s + 3$ points.
+\end{maintheorem}
+
+Evaluating~\eqref{eq:cH-mH}--\eqref{eq:cov-symm} on the three benchmark minimal configurations, namely the Pasch configuration $P$ ($b=4, v=6, a=24$), the mitre $M$ ($b=5, v=7, a=12$), and the $6$-cycle $C_6$ ($b=6, v=8, a=12$, given by $\{012, 723, 034, 745, 056, 761\}$), yields the following explicit laws.
+
+\begin{maincorollary}[Explicit laws for Pasch, mitre, and $6$-cycle counts]
+\label{cor:explicit}
+Under the uniform distribution on $\STS(n)$,
+\begin{align*}
+  \Exp[P] &= \frac{n^2 + n}{24} + O(n^{1/100}), &
+  \Var(P) &= \frac{n^2 + 3n}{24} + O(n^{14/25}), \\
+  \Exp[M] &= \frac{n^2 + n}{12} + O(n^{1/100}), &
+  \Var(M) &= \frac{n^2 + 2n}{12} + O(n^{14/25}), \\
+  \Exp[C_6] &= \frac{n^2 + 2n}{12} + O(n^{1/100}), &
+  \Var(C_6) &= \frac{n^2 + 2n}{12} + O(n^{14/25}),
+\end{align*}
+with pairwise covariances
+\[
+  \Cov(P, M) = -\frac{n}{4} + O(n^{14/25}), \qquad
+  \Cov(P, C_6) = O(n^{14/25}), \qquad
+  \Cov(M, C_6) = O(n^{14/25}).
+\]
+By vertex-label symmetry, any fixed labelled copy of $P$, $M$, or $C_6$ occurs in $\calS$ with probability
+\[
+  \Prob(P_0 \subset \calS) = n^{-4}\!\left(1 + \frac{16}{n} + O(n^{-199/100})\right),\quad
+  \Prob(M_0 \subset \calS) = n^{-5}\!\left(1 + \frac{22}{n} + O(n^{-199/100})\right),
+\]
+and $\Prob(C_{6,0} \subset \calS) = n^{-6}\bigl(1 + 30/n + O(n^{-199/100})\bigr)$.
+\end{maincorollary}
+
+Notice the remarkable cancellation in the $6$-cycle constants: $A_{P,C_6} = 12$ cancels $-12$ identically, $A_{M,C_6} = 24 + 6 + 6 = 36$ (accumulating from $2$-, $3$-, and $4$-block overlaps) cancels $-36$ identically, and $A_{C_6,C_6} = 54 + 6 = 60$ cancels $-60$ identically to give $\xi_{C_6} = 0$. From the explicit variances and covariance of $P$ and $M$ in Corollary~\ref{cor:explicit}, the Pasch--mitre correlation satisfies $\operatorname{Corr}(P, M) = -3\sqrt{2}/n + O(n^{-36/25})$ (since $\sqrt{24\cdot 12} = 12\sqrt{2}$ and $(-1/4)\cdot 12\sqrt{2} = -3\sqrt{2}$).
+
+\begin{remark}[Theorem-by-theorem conditional dependency and formalization scope]
+\label{rem:conditional}
+The companion dependencies from~\cite{KurzTD2026} (which itself imports the host-law asymptotics of~\cite{KurzSTSP2026}) separate by theorem:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Unconditional:} Proposition~\ref{prop:partition-avoid} on pair-disjoint partitions into triples.
+  \item \emph{Proposition~\ref{prop:td} only (\texttt{TD v2.0} Lean-checked enumeration formula):} Theorems~\ref{thm:parallel} and~\ref{thm:parallel-growing-k} (together with the distributional convergence~\eqref{eq:joint-clt} in Theorem~\ref{thm:clt}) rely exclusively on the imported $\TD(K_n \setminus F)$ enumeration formula (Proposition~\ref{prop:td}), whose version~2.0 statement is machine-checked in Lean~4 in~\cite{KurzTD2026}; they do not invoke the paper-only analytic extensions below.
+  \item \emph{Additional paper-only inputs from \texttt{TD v2.1}:} The mixed-moment convergence~\eqref{eq:mixed-moments} in Theorem~\ref{thm:clt} (Section~\ref{sec:moments}) additionally invokes the packing spectral-norm, local-law, and three-group reserve inputs of~\cite{KurzTD2026} together with the paper-only homogeneous signed alternating-path contraction Lemma~4.10 of~\cite{KurzTD2026} (reproduced here as Lemma~\ref{lem:hom-contraction}). Theorem~\ref{thm:second-order} and Corollary~\ref{cor:explicit} (Section~\ref{sec:linear}) additionally invoke both paper-only analytic extensions from~\cite{KurzTD2026}, namely Lemma~4.10 (Lemma~\ref{lem:hom-contraction}) and the quantitative palette variance rate Lemma~6.6 (reproduced here as Lemma~\ref{lem:palette-rate}), together with the switching moment lemma.
+\end{itemize}
+Neither~\cite{KurzTD2026} nor the present manuscript has yet undergone external human peer review. In the present repository, the Lean~4.37.0 module \texttt{STSLimitLaws} machine-checks the exact algebraic, real-analytic, and finite-combinatorial core (the four-term cancellation ledger, the parallel-class overlap exponent and tail inequality, the concrete finite invariants of $P, M, C_6$, the universal covariance symmetry~\eqref{eq:cov-symm}, and the transfer/error-rate exponents); all asymptotic probabilistic theorems are proved on paper in Sections~\ref{sec:inputs}--\ref{sec:linear}.
+\end{remark}
+
+\subsection{Proof architecture and organization}
+
+For growing $k$-tuples of parallel classes (Theorem~\ref{thm:parallel-growing-k}), naively tracking pairwise overlap counts alone fails once $k \ge 3$ because a single block shared by $t \ge 3$ classes gains $n^{t-1}$ from~\eqref{eq:pU} rather than $n^{\binom{t}{2}}$, producing contributions of the same order as multiple double overlaps. Section~\ref{sec:inputs} resolves this by indexing compatible $K$-tuples ($K \le 2n^\delta$) by their exact multiplicity vector $\mathbf{b} = (b_I)_{I \subseteq [K],\, |I| \ge 2}$, counting distinct blocks lying in precisely the classes $I$. Two-triple switching controls the residual partition-avoidance probabilities (and proves Proposition~\ref{prop:partition-avoid} unconditionally at second order). Because repeated blocks can accumulate on common vertices and spoil bounded degree spread, a double-counting regularization extends any compatible union $U$ with overlap deficit $J \le J_1 = \lfloor n^{2/3}\rfloor$ to unions $V$ whose point multiplicities differ by at most $1$ and graph degrees by at most $2$, invoking Proposition~\ref{prop:td}(ii) once on final extensions. Large overlaps $J > J_0 = \lfloor n^{1/20}\rfloor$ are truncated to $\exp(-\Omega(J_0 \log n))$ by iterating exponential overlap moments on $J_0 < J \le J_1$ and applying a self-contained deterministic entropy bound on $J > J_1$ without invoking Proposition~\ref{prop:td}. Summing over exact multiplicity types then yields~\eqref{eq:growing-k-L2} and, via a uniform second-moment estimate on the window $|\mathbf{j}| \le J_0^{1/2}$, the conditional total-variation limit~\eqref{eq:growing-k-tv}.
+
+A naive attempt to derive Theorem~\ref{thm:clt} from the growing-pattern containment probability~\eqref{eq:pU} by expanding high factorial moments $\Exp[(Y_H)_k]$ with $k \asymp n$ runs into two severe obstacles: (i) the unknown multiplicative error $1 + o(1)$ in~\eqref{eq:pU} would explode if applied step by step, and (ii) discarding high-degree or overlapping tuples from an unrestricted high moment requires an a priori upper bound on the unrestricted moment that is not available. Section~\ref{sec:clt} bypasses both obstacles by introducing a \emph{weighted sequential placement process} that censors multi-block overlaps ($s \ge 2$) and degrees exceeding $L = \lceil \log^2 n \rceil$ directly in the definition of the truncated factorial count $W$. A four-term cross-term cancellation ($+18 - 6 - 18 + 6 = 0$) makes every step normalizer $1 + O((1+L)^C/n^2)$, so the product over $O(n)$ steps is $1 + o(1)$, and the imported $\TD$ formula is invoked \emph{only once at the end}. Uniform typicality under planting then recovers the Gaussian Laplace transform on the positive orthant without ever bounding high-degree $\TD$ instances.
+
+Positive Laplace transforms yield tightness and the CLT, but not lower-tail moment convergence. Section~\ref{sec:moments} therefore proves $\Exp|Y_H - n^2/a_H|^p = O_p(n^p)$ for every fixed even $p$ independently via a \emph{homogeneous signed alternating-path contraction} (Lemma~\ref{lem:hom-contraction}) on residual packings, followed by an inductive moment bootstrap and a three-group random-reserve transfer.
+
+Finally, the unknown $1 + o(1)$ error in~\eqref{eq:pU} is far too coarse to detect order-$n$ terms inside a variance of order $n^2$. Section~\ref{sec:linear} returns to the packing space, upgrades the packing local law to precision $O(k^2/N^2)$ via a switch-invariant quadratic correction $\Psi^{++}$, computes the conditional excess of untouched copies via a switch-invariant potential $U(S)$, proves an explicit $O(1/k)$ palette variance rate (Lemma~\ref{lem:palette-rate}), transfers across $g = 1{,}200$ color groups so that no $o(1)$ coloring error is ever multiplied by $n^2$, and removes the reserve bias cleanly by fixed-scale polynomial Lagrange interpolation at $s = 0$.
+
+Section~\ref{sec:inputs} records the imported $\TD$ inputs, verifies the four-term cancellation ledger, and proves Theorem~\ref{thm:parallel}, Proposition~\ref{prop:partition-avoid}, and Theorem~\ref{thm:parallel-growing-k}. Section~\ref{sec:clt} proves the distributional part of Theorem~\ref{thm:clt}. Section~\ref{sec:moments} proves lower-tail moment bounds and completes Theorem~\ref{thm:clt}. Section~\ref{sec:configs} computes the explicit parameters for $P, M, C_6$. Section~\ref{sec:linear} proves Theorem~\ref{thm:second-order} and Corollary~\ref{cor:explicit}. Section~\ref{sec:data} presents exact small-order census calibrations ($n \le 19$), the two independent C++ switching experiments ($1.036\text{B} + 132\text{M}$ visits), the five deterministic Python verifiers, and the Lean~4.37.0 companion formalization scope.
+
+% =============================================================================
+\section{Imported Inputs, Cross-Term Cancellation, and Parallel Classes}
+\label{sec:inputs}
+% =============================================================================
+
+\subsection{The imported triangle-decomposition enumeration theorem}
+
+We import the following asymptotic enumeration theorem from~\cite{KurzTD2026} (see \texttt{sec01\_intro.tex} and \texttt{sec12\_applications.tex} therein).
+
+\begin{proposition}[Imported $\TD(K_n \setminus F)$ theorem (\texttt{TD v2.1}, {\cite{KurzTD2026}})]
+\label{prop:td}
+Let $F$ be a simple graph on $[n]$ with vertex degrees $d_x$ and $m$ edges satisfying the divisibility conditions $d_x \equiv n - 1 \pmod{2}$ for all $x \in [n]$ and $3 \mid \binom{n}{2} - m$. Set
+\[
+  L := \frac{n(n-1)}{6}(\log n - 2), \qquad
+  c := \frac{1}{12} + \frac{\log 2}{2}, \qquad
+  C_0 := \frac{19}{72} + \frac{1}{2}\log\!\left(\frac{3}{2}\right).
+\]
+Fix constants $\alpha \ge 0$ and $C \ge 0$. Suppose $\Delta(F) \le n^\alpha$ and either (i) $\alpha < 1/300$, or (ii) $\alpha < 1/200$ and $\max_x d_x - \min_x d_x \le C$. Then the number $\TD(K_n \setminus F)$ of triangle decompositions of $K_n \setminus F$ satisfies
+\begin{equation}
+  \TD(K_n \setminus F) \;=\; (1 + \theta_F)
+  \exp\!\left(L + cn + C_0 - \frac{m}{3}\log n + \frac{\sum_x d_x^2}{4n}
+  - \frac{m^2}{3n^2} - \frac{t_3(F)}{n}\right),
+  \label{eq:TD-formula}
+\end{equation}
+where $|\theta_F| \le \epsilon_{\alpha, C}(n) \to 0$ uniformly over all such $F$ (with no separate edge-count restriction beyond the hypotheses, which imply $m \le n^{1+\alpha}/2$).
+\end{proposition}
+
+For any partial linear triple system $U$ of $B$ blocks with vertex repetition counts $r_x$, apply Proposition~\ref{prop:td} to $F = \partial U$, which has $m = 3B$ edges and even degrees $d_x = 2r_x$ (so divisibility holds automatically whenever $n$ is admissible). Dividing~\eqref{eq:TD-formula} by the empty instance $F = \emptyset$ yields the containment probability
+\begin{equation}
+  p(U) \;:=\; \Prob(U \subset \calS) \;=\; \bigl(1 + o(1)\bigr)\, n^{-B}\ee^{A(U)},
+  \qquad
+  A(U) \;:=\; \frac{\sum_x r_x^2 - t_3(\partial U)}{n} - \frac{3B^2}{n^2},
+  \label{eq:pU}
+\end{equation}
+with uniform relative error bounded by $2\epsilon/(1-\epsilon) = o(1)$ whenever $\max_x r_x \le n^\alpha/2$ for a fixed $\alpha < 1/300$ (or $\alpha < 1/200$ with bounded degree spread). Theorem~\ref{thm:parallel} and Sections~\ref{sec:clt}--\ref{sec:linear} invoke~\eqref{eq:pU} via Proposition~\ref{prop:td}(i) with $\alpha = 1/301$, whereas Theorem~\ref{thm:parallel-growing-k} invokes Proposition~\ref{prop:td}(ii) with a fixed $\alpha \in (\delta, 1/200)$ after regularizing degree spreads to at most $2$. Note that~\eqref{eq:pU} provides no explicit rate on its $o(1)$ multiplier; in particular, for a fixed pattern,~\eqref{eq:pU} alone cannot resolve a relative $1/n$ term, let alone extract a variance by subtracting two $O(n^4)$ quantities.
+
+\subsection{The four-term cross-term cancellation ledger}
+
+For two compatible linear triple systems $U_1, U_2$ with $b_1, b_2$ blocks, repetition vectors $r_1, r_2$, and no common blocks, the exponent difference in~\eqref{eq:pU} is identically
+\begin{equation}
+  A(U_1 \cup U_2) - A(U_1) - A(U_2)
+  \;=\; \frac{2\sum_x r_{1x} r_{2x}}{n} - \frac{6b_1 b_2}{n^2} - \frac{T_{\rm mixed}}{n},
+  \label{eq:cross-exp}
+\end{equation}
+where $T_{\rm mixed} = t_3(\partial(U_1 \cup U_2)) - t_3(\partial U_1) - t_3(\partial U_2)$ counts mixed triangles. When $U_1$ and $U_2$ share $j$ common blocks, replacing $r_1 + r_2$ by $r_1 + r_2 - r_\cap$ and $b_1 + b_2$ by $b_1 + b_2 - j$ in $A$ multiplies the ratio $p(U_1 \cup U_2)/(p(U_1)p(U_2))$ by $n^j$. Incompatible pairs have weight zero.
+
+Under independent uniform injections of $U_1$ and $U_2$ into $[n]$, the expected degree dot product is $\sum_x \Exp[r_{1x} r_{2x}] = (3b_1)(3b_2)/n = 9b_1 b_2/n$, any specified pair of $U_2$ hits a specified pair of $U_1$ with probability $2/(n)_2$ (contributing $3b_1 \cdot 3b_2 \cdot 2/(n)_2 \sim 18 b_1 b_2/n^2$ in excluded mass), and any specified block of $U_2$ coincides with a specified block of $U_1$ with probability $6/(n)_3$ (contributing $b_1 b_2 \cdot 6/(n)_3 \cdot n \sim 6 b_1 b_2/n^2$). For isolated contacts, the four contributions in units of $b_1 b_2 / n^2$ cancel identically:
+\begin{equation}
+  \underbrace{+18}_{\text{degree dot product}}
+  \;-\; \underbrace{6}_{\text{quadratic term}}
+  \;-\; \underbrace{18}_{\text{pair exclusion}}
+  \;+\; \underbrace{6}_{\text{single common block}}
+  \;=\; 0.
+  \label{eq:ledger}
+\end{equation}
+(Machine-checked in Lean as \texttt{cross\_term\_ledger\_int} and \texttt{cross\_term\_ledger\_scaled}.) On pair-disjoint placements of fixed patterns, $\Exp[T_{\rm mixed}] = O(n^{-2})$ by matching an edge to the endpoints of an opposite wedge. Section~\ref{sec:clt} proves this accumulated cancellation rigorously up to $O(n)$ sequential steps.
+
+\subsection{Parallel classes: Proof of Theorem~\ref{thm:parallel}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parallel}]
+Let $n \equiv 3 \pmod{6}$, set $r := n/3$, and let $T_s := \frac{(3s)!}{6^s s!}$ be the number of partitions of $3s$ labelled points into $s$ unordered triples (a parallel class). Every single parallel class $C$ has $B = r$ blocks, $r_x = 1$ for all $x \in [n]$, and $t_3(\partial C) = r$, so
+\[
+  A(C) \;=\; \frac{n - r}{n} - \frac{3r^2}{n^2} \;=\; \frac{2}{3} - \frac{1}{3} \;=\; \frac{1}{3}.
+\]
+Because $\Delta(\partial C) = 2 \le n^{1/301}$ eventually,~\eqref{eq:pU} and Stirling's formula give
+\[
+  \Exp[X] \;=\; \bigl(1 + o(1)\bigr)\, T_r\, n^{-r}\ee^{1/3}
+  \;=\; \bigl(1 + o(1)\bigr)\sqrt{3}\,\ee^{1/3}\left(\frac{n}{2\ee^2}\right)^{r}.
+\]
+
+For the second moment, fix a first parallel class $C_1$. If a second compatible parallel class $C_2$ shares exactly $j$ blocks with $C_1$ ($0 \le j \le r$), then the remaining $s := r - j$ triples of $C_1$ must be repartitioned into $s$ triples containing \emph{no} pair from those $s$ original triples. Let $D_s$ denote the number of such pair-disjoint repartitions of $3s$ points (with $D_0 = 1$, $D_1 = D_2 = 0$). Then the exact number of compatible second classes sharing $j$ blocks with $C_1$ is $\binom{r}{j} D_{r-j}$.
+
+In the union $U = C_1 \cup C_2$, there are $B = 2r - j$ blocks, $3j$ points have repetition $1$, and $3(r-j)$ points have repetition $2$, so $\sum_x r_x^2 = 3j + 4\cdot 3(r - j) = 4n - 9j$. Every triangle in $\partial U$ has at least two edges from one of $C_1, C_2$ (by pigeonhole), which forces all three vertices to lie in a single block of that class; hence $t_3(\partial U) = B$. Every vertex of $\partial U$ has degree $2$ or $4$, so $\Delta(\partial U) \le 4 \le n^{1/301}$ for all large $n$, and divisibility holds automatically. Thus Proposition~\ref{prop:td}(i) applies \emph{uniformly over all $0 \le j \le r$}, including $r - j = o(n)$ and the diagonal $j = r$. Computing the exponent difference (Lean: \texttt{parallel\_overlap\_exponent\_real}),
+\[
+  A(U) - \frac{2}{3} \;=\; \frac{4n - 9j - B}{n} - \frac{3B^2}{n^2} - \frac{2}{3}
+  \;=\; \frac{4}{3} - \frac{4j}{n} - \frac{3j^2}{n^2},
+\]
+we obtain
+\begin{equation}
+  \frac{\Exp[X^2]}{(\Exp[X])^2}
+  \;=\; \bigl(1 + o(1)\bigr) \sum_{j=0}^r \binom{r}{j} \frac{D_{r-j}}{T_r}\, n^j
+  \exp\!\left(\frac{4}{3} - \frac{4j}{n} - \frac{3j^2}{n^2}\right).
+  \label{eq:parallel-second}
+\end{equation}
+
+We first show $D_s / T_s \to \ee^{-2}$ as $s \to \infty$. Under a uniform repartition of $3s$ points into $s$ triples, let $N_s$ count old internal pairs that reappear. For any fixed integer $\ell \ge 1$, the $\ell$-th factorial moment of $N_s$ splits by how many old groups receive $1$, $2$, or $3$ chosen pairs. Choosing $\ell$ pairs from $\ell$ distinct old groups gives $(s)_\ell 3^\ell$ ordered choices, each realized with probability $(3s - 2\ell)_\ell T_{s-\ell}/T_s \sim (2/(3s))^\ell$, contributing $(1 + o(1)) 2^\ell$. If $u$ old groups contribute one chosen pair and $w \ge 1$ old groups contribute two or three chosen pairs, each of the latter $w$ groups must form an entire surviving triple, giving at most $O_\ell\bigl(s^{u+w} s^u T_{s-u-w}/T_s\bigr) = O_\ell(s^{-w}) = o(1)$. Hence $\Exp[(N_s)_\ell] \to 2^\ell$ for every fixed $\ell$, so $N_s \xrightarrow{d} \mathrm{Poisson}(2)$ and $D_s/T_s = \Prob(N_s = 0) \to \ee^{-2}$.
+
+Next set $B_j := \binom{r}{j} n^j T_{r-j}/T_r$ for $0 \le j \le r$. Since $T_{s}/T_{s-1} = \binom{3s-1}{2}$, the successive ratio for $0 \le j < r$ (with $s = r - j \ge 1$) satisfies
+\[
+  \frac{B_{j+1}}{B_j} \;=\; \frac{n s}{(j + 1)\binom{3s - 1}{2}}
+  \;\le\; \frac{3r}{(j + 1)s},
+\]
+because the inequality is equivalent to $2ns^2 \le 3r(3s-1)(3s-2)$, i.e.\ $7s^2 - 9s + 2 = (s-1)(7s-2) \ge 0$, valid for all $s \ge 1$ with equality at $s = 1$ (Lean: \texttt{parallel\_tail\_quad\_nonneg}, \texttt{parallel\_ratio\_bound}). Multiplying from $0$ to $j - 1$ gives
+\[
+  B_j \;\le\; \frac{(3r)^j}{j!\,(r)_j} \;\le\; \frac{(3\ee)^j}{j!}
+  \qquad (0 \le j \le r),
+\]
+since $(r)_j \ge (r!)^{j/r} \ge (r/\ee)^j$ (the geometric mean of the largest $j$ integers in $[r]$ is at least that of all $r$). Meanwhile, the exponential factor in~\eqref{eq:parallel-second} is bounded by $\ee^{4/3}$ and $D_{r-j}/T_{r-j} \le 1$, so the $j$-th summand is uniformly dominated by $\ee^{4/3}(3\ee)^j/j!$, which is summable. Moreover, every diverging overlap region $j \ge \delta r$ contributes at most $\exp(-\Omega_\delta(n \log n))$.
+
+For every fixed $j \ge 0$, we have $B_j \to (2/3)^j / j!$, $D_{r-j}/T_{r-j} \to \ee^{-2}$, and $\exp(4/3 - 4j/n - 3j^2/n^2) \to \ee^{4/3}$. Dominated convergence yields (Lean: \texttt{parallel\_limiting\_product})
+\[
+  \frac{\Exp[X^2]}{(\Exp[X])^2} \;\longrightarrow\;
+  \ee^{4/3} \cdot \ee^{-2} \sum_{j=0}^\infty \frac{(2/3)^j}{j!}
+  \;=\; \ee^{4/3}\cdot \ee^{-2}\cdot \ee^{2/3} \;=\; 1.
+\]
+Thus $\Exp\bigl[(X/\Exp[X] - 1)^2\bigr] = \Exp[X^2]/(\Exp[X])^2 - 1 \to 0$, proving~\eqref{eq:parallel-L2}.
+\end{proof}
+
+To check the exact overlap combinatorics numerically, $D_i$ admits the exact integer inclusion--exclusion formula
+\begin{equation}
+  D_i \;=\; \sum_{s=0}^i \binom{i}{s} T_{i-s}
+  \sum_{\ell=0}^s \binom{s}{\ell}(-3)^\ell 2^{s-\ell}\bigl(3(i-s) + \ell\bigr)_\ell,
+  \label{eq:Di-exact}
+\end{equation}
+obtained by choosing $s$ affected old groups out of $i$ ($\ell$ specifying a single internal pair with weight $-3$, the remaining $s - \ell$ forcing an entire triple with combined inclusion--exclusion weight $3 - 1 = 2$), assigning distinct third vertices from $3(i-s)+\ell$ available points, and partitioning the rest. Its inner sum has exponential generating function $\ee^{2x}(1+3x)^{-3(i-s)-1}$ at fixed $t = i - s$, giving $D_0, \dots, D_6 = 1, 0, 0, 36, 1296, 132192, 19258560$ (Lean: \texttt{compatibleRepartitionCount\_small}). Table~\ref{tab:parallel} records the high-precision ($65$-digit) evaluation of the asymptotic surrogate sum~\eqref{eq:parallel-second} (without the unknown $1 + o(1)$ factor) via \texttt{verify/parallel.py}. (The true ratios $\Exp[X^2]/(\Exp[X])^2$ are at least $1$; values slightly below $1$ reflect the asymptotic surrogate at finite $n$, confirming monotone approach to $1$ and super-exponentially negligible upper-half and diagonal tails.)
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & Surrogate sum~\eqref{eq:parallel-second} & Upper-half tail ($j \ge \lceil r/2 \rceil$) & Diagonal ($j = r$) \\
+\midrule
+$63$   & $0.9243610434$ & $3.340 \times 10^{-9}$   & $2.476 \times 10^{-14}$ \\
+$123$  & $0.9616562744$ & $1.005 \times 10^{-21}$  & $7.683 \times 10^{-39}$ \\
+$243$  & $0.9806931474$ & $2.161 \times 10^{-52}$  & $1.324 \times 10^{-99}$ \\
+$483$  & $0.9903123380$ & $2.427 \times 10^{-125}$ & $6.456 \times 10^{-245}$ \\
+$963$  & $0.9951475492$ & $6.963 \times 10^{-295}$ & $2.091 \times 10^{-583}$ \\
+$1923$ & $0.9975716121$ & $1.095 \times 10^{-681}$ & $2.050 \times 10^{-1356}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact $65$-digit evaluation of the parallel-class second-moment surrogate~\eqref{eq:parallel-second} via \texttt{verify/\allowbreak parallel.py}.}
+\label{tab:parallel}
+\end{table}
+
+\subsection{Pair-disjoint partitions via two-triple switching}
+\label{sec:partition-avoid}
+
+Before turning to growing $k$-tuples of parallel classes inside a random $\STS(n)$, we establish an unconditional two-triple switching estimate for partitions of $[h]$ into triples avoiding a sparse forbidden graph $F$, and deduce a second-order log-asymptotic for $k$ independent uniform partitions. (Only the first-order switching bound is needed for Theorem~\ref{thm:parallel-growing-k}; the full second-order estimate stands independently.)
+
+\begin{lemma}[Two-triple switching and log avoidance]
+\label{lem:two-triple-switch}
+Let $3 \mid h$, and let $F$ be a simple graph on $[h]$ with $m$ edges, vertex degrees $d_x$, mean degree $\bar{d} := 2m/h$, codegrees $c_{xy} := |N_F(x) \cap N_F(y)|$, and $\Delta_F := 1 + \Delta(F) = o(h)$. Let $P_F$ be the uniform distribution on partitions of $[h]$ into $h/3$ unordered triples containing no edge of $F$. For every allowed pair $xy \notin E(F)$, writing $x \sim y$ for the event that $x$ and $y$ lie in the same triple,
+\begin{equation}
+  P_F(x \sim y) \;=\; \frac{2}{h}\left(1 + \frac{1 + d_x + d_y - \bar{d} + c_{xy}}{h}
+  + O\!\left(\frac{\Delta_F^2}{h^2}\right)\right)
+  \label{eq:switch-pair}
+\end{equation}
+uniformly over all such $F$ and $xy$. Consequently, if a partition of $[h]$ into triples is chosen uniformly at random,
+\begin{equation}
+  \log \Prob(\text{avoid } F)
+  \;=\; -\frac{2m}{h} - \frac{2}{h^2}\left(2m + \sum_{x \in [h]} \binom{d_x}{2}
+  - \frac{m(m-1)}{h} + t_3(F)\right) + O\!\left(\frac{m \Delta_F^2}{h^3}\right).
+  \label{eq:log-avoid}
+\end{equation}
+In particular, the first-order bound $P_F(x \sim y) = 2/h + O(\Delta_F/h^2)$ alone yields $\log \Prob(\text{avoid } F) = -2m/h + O(m \Delta_F / h^2)$.
+\end{lemma}
+
+\begin{proof}
+All implied constants are uniform. Split the set of $F$-avoiding partitions into $A := \{x \sim y\}$ and $B := \{x \not\sim y\}$. From a partition in $A$, let $u$ be the third point in the triple containing $x$ and $y$, and consider swapping $y$ with an outside point $z \in [h] \setminus \{x, y, u\}$ to form $\{x, u, z\}$ together with $y$ joined to the two partners of $z$. At most $2\Delta(F)$ choices of $z$ conflict with $x$ or $u$, and at most $2\Delta(F)$ choices have a partner forbidden to $y$. Conversely, from a partition in $B$, there are at most two inverse moves, corresponding to the two ordered choices $(w, t)$ of the partners of $x$ (swapping $w$ with $y$). Recording the chosen point $z = w$ makes the forward and reverse transitions bijective. Hence $|A|/|B| \le 2/(h - 3 - 4\Delta(F))$ whenever avoiding partitions exist. Starting from the empty graph and forbidding the edges of $F$ one by one never exhausts the set of avoiding partitions, and the same upper bound $P_F(x \sim y) \le 2/(h - 3 - 4\Delta(F))$ holds on any residual ground set after exposing a triple (with $h$ reduced by $3$).
+
+Under $B$ (the uniform law avoiding $F + xy$), select an ordered pair $(w, t)$ of the two partners of $x$ uniformly. The reverse swap of $w$ with $y$ fails only if $t \in N_F(y)$ or if a partner of $y$ lies in $N_F(w)$. By the upper bound above, the first event has probability $O(\Delta_F/h)$, and conditioning on the $x$-triple $\{x, w, t\}$ gives the same bound $O(\Delta_F/h)$ for the second. Thus $A$ is nonempty and double counting yields $P_F(x \sim y) = 2/h + O(\Delta_F/h^2)$.
+
+For the second-order refinement, consider the third point $u$ of the $xy$-triple under $A$. For any fixed $u \notin \{x, y\} \cup N_F(x) \cup N_F(y)$, swapping $u$ with an outside point while keeping $x$ and $y$ together gives at least $h - 3 - 4\Delta(F)$ forward choices and at most one reverse choice yielding that fixed $u$. This implies $P_F(u = v \mid A) \le (1 + O(\Delta_F/h))/h$ for every $v$, so the law of $u$ under $A$ is within $O(\Delta_F/h)$ in total variation of uniform on $[h]$. Therefore $\Exp_A[d_u] = \bar{d} + O(\Delta_F^2/h)$ and $\Exp_A[c_{xu}] = O(\Delta_F^2/h)$ (since $\sum_v c_{xv} \le \Delta_F^2$).
+
+Out of the $h - 3$ forward choices for $z$ from $A$, exactly $d_x + d_u - c_{xu}$ are forbidden to $x$ or $u$. The number of choices having a partner forbidden to $y$ is $2d_y$ minus the number of triples in the residual partition containing two neighbors of $y$, whose expectation is $O(\Delta_F^2/h)$ by the pair bound on the residual set. Conditional on $u$, the intersection of the two exclusion sets also has expectation $O(\Delta_F^2/h)$ by the same residual pair bound. Thus the expected number of valid forward swaps from $A$ is
+\[
+  h - 3 - d_x - \bar{d} - 2d_y + O(\Delta_F^2/h).
+\]
+In reverse, under $B$ ($F + xy$), the first-order estimate on allowed pairs gives
+\[
+  \Prob_B\bigl(t \in N_F(y)\bigr) \;=\; \frac{d_y - c_{xy}}{h} + O\!\left(\frac{\Delta_F^2}{h^2}\right),
+\]
+since $t \notin N_F(x)$. Conditional on the $x$-triple $\{x, w, t\}$, neither $x$ nor $t$ is forbidden to $w$ and $y$ is not a candidate partner of itself, so the probability that a partner of $y$ belongs to $N_F(w)$ is
+\[
+  \frac{2}{h}\bigl(d_w - c_{wy} - \one_{wy \in F}\bigr) + O\!\left(\frac{\Delta_F^2}{h^2}\right),
+\]
+where the error includes the probability that both partners of $y$ lie in $N_F(w)$ (bounded by $O(\Delta_F^2/h^2)$ via the fixed-third-point bound on the residual set). By the partner upper bound, the law of $w$ under $B$ is within $O(\Delta_F/h)$ in total variation of uniform on $[h]$, so $\Exp_B[d_w] = \bar{d} + O(\Delta_F^2/h)$, $\Exp_B[c_{wy}] = O(\Delta_F^2/h)$, and $\Prob_B(wy \in F) = O(\Delta_F/h)$. Conditioning on $\{x, w, t\}$ shows that the two reverse failure events intersect with probability $O(\Delta_F^2/h^2)$. Hence the expected number of valid reverse swaps from $B$ is
+\[
+  2\left(1 - \frac{d_y - c_{xy} + 2\bar{d}}{h} + O\!\left(\frac{\Delta_F^2}{h^2}\right)\right).
+\]
+Dividing the reverse mean by the forward mean gives
+\[
+  \frac{|A|}{|B|} \;=\; \frac{2}{h}\left(1 + \frac{3 + d_x + d_y - \bar{d} + c_{xy}}{h}
+  + O\!\left(\frac{\Delta_F^2}{h^2}\right)\right).
+\]
+Converting odds to probability $P_F(x \sim y) = (|A|/|B|)/(1 + |A|/|B|)$ multiplies by $1 - 2/h + O(h^{-2})$, replacing $3$ by $1$ and proving~\eqref{eq:switch-pair}.
+
+For~\eqref{eq:log-avoid}, insert the $m$ edges of $F$ one by one in an arbitrary order $e_1, \dots, e_m$, letting $F_{j-1} := \{e_1, \dots, e_{j-1}\}$, and sum $\log\bigl(1 - P_{F_{j-1}}(e_j)\bigr) = -P_{F_{j-1}}(e_j) - \frac{1}{2}P_{F_{j-1}}(e_j)^2 + O(h^{-3})$. Across $j = 1, \dots, m$, the endpoint degrees sum to $\sum_x \binom{d_x}{2}$, the mean degrees sum to $\sum_{j=1}^m 2(j-1)/h = m(m-1)/h$, the codegrees sum to $t_3(F)$ (each triangle of $F$ is closed once, at its final edge), and the constant $1$ together with the quadratic logarithm term $-\frac{1}{2}(2/h)^2$ combine to $2m$. This yields~\eqref{eq:log-avoid}.
+\end{proof}
+
+\begin{proposition}[Unconditional log-asymptotic for pair-disjoint partitions]
+\label{prop:partition-avoid}
+Let $3 \mid n$, set $r := n/3$, and sample $k$ independent uniform partitions of $[n]$ into $r$ unordered triples. Write $p_k$ for the probability that no unordered pair of points occurs in more than one partition (including inside a repeated triple). Uniformly over integers $1 \le k = o(n)$,
+\begin{equation}
+  \log p_k \;=\; -k(k-1) - \frac{k(k-1)(2k+3)}{3n} + O\!\left(\frac{k^4}{n^2}\right).
+  \label{eq:pk-log}
+\end{equation}
+The number of ordered pairwise pair-disjoint $k$-tuples of partitions is $T_r^k p_k$. In particular, for $1 \le k = o(\sqrt{n})$ this yields a relative asymptotic for $p_k$: the ratio $p_k / \ee^{-k(k-1)}$ tends to $1$ when $k = o(n^{1/3})$, and to $\ee^{-2a^3/3}$ when $k \sim a n^{1/3}$ with fixed $a > 0$.
+\end{proposition}
+
+\begin{proof}
+Generate partitions $P_1, \dots, P_k$ sequentially by drawing $P_{i+1}$ uniformly among the $N(F_i)$ partitions avoiding the pair graph $F_i := \partial(P_1 \cup \dots \cup P_i)$ of all preceding partitions ($0 \le i < k$, with $F_0 = \emptyset$). Under this proposal law, each pairwise pair-disjoint trajectory $(P_1, \dots, P_k)$ has proposal probability $\prod_{i=0}^{k-1} N(F_i)^{-1}$. Multiplying by the step-success product $\prod_{i=0}^{k-1} (N(F_i)/T_r)$ cancels every conditional denominator along every trajectory, giving the exact identity
+\[
+  p_k \;=\; \Exp_{\rm prop}\!\left[\prod_{i=0}^{k-1} \frac{N(F_i)}{T_r}\right].
+\]
+After $i$ partitions, $F_i$ has $m = in$ edges, every vertex has degree $2i$ (so $\Delta_{F_i} = 2i + 1 = o(n)$ uniformly since $k = o(n)$), and $t_3(F_i) = in/3 + R_i$, where $R_i \ge 0$ counts non-block triangles in $F_i$. Substituting into~\eqref{eq:log-avoid} at $h = n$, the bracket equals
+\[
+  2in + n\binom{2i}{2} - \frac{in(in-1)}{n} + \frac{in}{3} + R_i
+  \;=\; n\left(i^2 + \frac{4i}{3}\right) + i + R_i,
+\]
+so
+\[
+  \log \frac{N(F_i)}{T_r}
+  \;=\; -2i - \frac{2i^2 + 8i/3}{n} - \frac{2R_i}{n^2} + O\!\left(\frac{(i+1)^3}{n^2}\right)
+\]
+uniformly over all trajectories (absorbing $-2i/n^2$ into the error).
+
+Every non-block triangle created at step $i + 1$ must close a wedge of $F_i$ with a single edge of $P_{i+1}$ (two adjacent edges of $P_{i+1}$ determine a block of $P_{i+1}$, so its third edge could not lie in $F_i$). There are at most $n\binom{2i}{2}$ wedges in $F_i$, and by the first-order bound of Lemma~\ref{lem:two-triple-switch} each wedge is closed with probability $O(1/n)$ under the proposal. Thus $\Exp_{\rm prop}[R_i] = O(i^3)$ and $\Exp_{\rm prop}\!\bigl[\sum_{i=0}^{k-1} R_i\bigr] = O(k^4)$. Since $R_i \ge 0$, Jensen's inequality gives
+\[
+  -\frac{2}{n^2}\Exp_{\rm prop}\!\left[\sum_{i=0}^{k-1} R_i\right]
+  \;\le\; \log \Exp_{\rm prop}\!\left[\exp\!\left(-\frac{2}{n^2}\sum_{i=0}^{k-1} R_i\right)\right]
+  \;\le\; 0,
+\]
+contributing $O(k^4/n^2)$ directly to $\log p_k$ across the entire range $1 \le k = o(n)$. Summing the deterministic terms $\sum_{i=0}^{k-1}\bigl(-2i - (2i^2 + 8i/3)/n\bigr) = -k(k-1) - k(k-1)(2k+3)/(3n)$ proves~\eqref{eq:pk-log}. For $k = o(\sqrt{n})$ the remainder $O(k^4/n^2)$ vanishes, giving the stated relative asymptotics.
+\end{proof}
+
+\subsection{Exact multiplicity types and regularization by double counting}
+\label{sec:regularize}
+
+We now set up the proof of Theorem~\ref{thm:parallel-growing-k}. Fix $0 < \delta < 1/200$, choose a fixed constant $\alpha$ with $\delta < \alpha < 1/200$, and take an integer $K$ with $1 \le K \le 2n^\delta$ (so $2(K+1) \le n^\alpha$ for all sufficiently large $n$). Define the two overlap cutoffs
+\begin{equation}
+  J_0 \;:=\; \lfloor n^{1/20} \rfloor, \qquad
+  J_1 \;:=\; \lfloor n^{2/3} \rfloor.
+  \label{eq:J0-J1}
+\end{equation}
+(Throughout Sections~\ref{sec:regularize}--\ref{sec:growing-k-proof}, $D_k = D_k(\calS)$ denotes the count of ordered block-disjoint $k$-tuples of parallel classes, distinct from the single-step repartition count $D_s$ of Section~\ref{sec:inputs}.)
+
+For a compatible $K$-tuple $(C_1, \dots, C_K)$ of parallel classes on $[n]$ ($n \equiv 3 \pmod{6}$, $r = n/3$) with union $U = \bigcup_{i=1}^K C_i$ of $B := |U|$ distinct blocks, let $J := Kr - B$ be its block-overlap deficit, let $r_x$ be the number of blocks of $U$ containing $x$, and set $s_x := K - r_x \ge 0$, so $\sum_{x \in [n]} s_x = 3J$. Writing $R := t_3(\partial U) - B \ge 0$ for the number of non-block triangles in $\partial U$ and $a_K := (2K^2 - K)/3$, direct substitution in~\eqref{eq:pU} gives
+\begin{equation}
+  A(U) \;=\; a_K + \frac{(1 - 4K)J + \sum_{x \in [n]} s_x^2 - R}{n} - \frac{3J^2}{n^2}.
+  \label{eq:AU-deficit}
+\end{equation}
+Since $0 \le s_x \le K$ and $\sum_x s_x = 3J$, we have $\sum_x s_x^2 \le 3KJ$, and hence
+\begin{equation}
+  A(U) \;\le\; a_K + \frac{(1 - K)J}{n} \;\le\; a_K \;\le\; K^2.
+  \label{eq:AU-upper}
+\end{equation}
+Because many repeated blocks may share a common vertex, $U$ need not have bounded degree spread even when $J$ is small, so Proposition~\ref{prop:td}(ii) cannot be applied directly to $U$. The next lemma restores bounded degree spread up to $J \le J_1$ by double counting regularizing extensions.
+
+\begin{lemma}[Regularization of deficient vertices by double counting]
+\label{lem:regularize}
+Assume Proposition~\ref{prop:td}(ii). Let $n \equiv 3 \pmod{6}$, fix $0 < \delta < \alpha < 1/200$, and let $U$ be a compatible union of $K$ parallel classes on $[n]$ with $1 \le K \le 2n^\delta$ and overlap deficit $0 \le J = Kr - |U| \le J_1$. Uniformly over all such $U$,
+\begin{equation}
+  p(U) \;=\; \bigl(1 + o(1)\bigr)\, n^{-|U|}
+  \exp\!\left(A(U) + O\!\left(\frac{J(K + J + 1)}{n}\right)\right).
+  \label{eq:regularized-pU}
+\end{equation}
+In particular, the exponent error is $O(n^{-9/10}) = o(1)$ uniformly for $J \le J_0$, whereas at $J \asymp J_1$ it is $O(n^{1/3}) = o(J)$, not $o(1)$.
+\end{lemma}
+
+\begin{proof}
+Let $B := |U|$ and let $D_{\rm def} := \{x \in [n] : s_x > 0\}$ be the set of deficient vertices (so $|D_{\rm def}| \le 3J$). List each $x \in D_{\rm def}$ exactly $s_x$ times in a fixed order, obtaining a list $(x_1, \dots, x_q)$ of length $q := \sum_x s_x = 3J$. Construct an ordered extension path $(U = V_0, V_1, \dots, V_q = V)$ by adding at step $m$ ($1 \le m \le q$) a triple $\{x_m, y_m, z_m\}$ compatible with $V_{m-1}$ such that $y_m, z_m \notin D_{\rm def} \cup \{y_1, z_1, \dots, y_{m-1}, z_{m-1}\}$.
+
+In every final extension $V = V_q$, there are $B + q$ blocks. Each deficient vertex $x \in D_{\rm def}$ is listed $s_x$ times and never selected as a partner, so its final block multiplicity is $r_x + s_x = K$. Each non-deficient vertex starts at multiplicity $K$ and is selected as a partner at most once, so its final multiplicity is $K$ or $K + 1$. Thus point multiplicities in $V$ differ by at most $1$, and graph degrees in $\partial V$ ($2K$ or $2K + 2$) differ by at most $2$. Moreover, $V$ satisfies the divisibility conditions of Proposition~\ref{prop:td} because $\partial V$ is an edge-disjoint union of triangles and $n \equiv 3 \pmod{6}$, and $\Delta(\partial V) \le 2(K + 1) \le n^\alpha$ for all large $n$. Hence~\eqref{eq:pU} via Proposition~\ref{prop:td}(ii) applies uniformly to every final extension $V$.
+
+Count ordered extension paths (with multiplicity if distinct paths produce the same union $V$):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Paths inside a fixed completion $\calS \supset U$.} At step $m$, the link of $x_m$ in $\calS$ is a perfect matching of $(n-1)/2$ pairs. Each step excludes the at most $K$ blocks of $V_{m-1}$ already incident with $x_m$, together with at most $|D_{\rm def}| + 2(m-1) \le 9J$ forbidden vertices, each eliminating at most one edge of the link. Thus every prefix has between $n/2 - O(K + J + 1)$ and $n/2$ valid extensions inside $\calS$.
+  \item \emph{Paths in the complete host $K_n$.} At step $m$, choosing an unordered pair $\{y_m, z_m\}$ excludes $O(nJ)$ pairs touching $D_{\rm def} \cup \{y_1, z_1, \dots, y_{m-1}, z_{m-1}\}$, at most $O(nK)$ pairs touching the at most $2K$ neighbors of $x_m$ in $\partial V_{m-1}$, and at most $3(B + m - 1) \le n(K + 1)$ pairs already covered by $V_{m-1}$. Thus every prefix has between $n^2/2 - O(n(K + J + 1))$ and $n^2/2$ valid extensions in $K_n$.
+\end{itemize}
+Along every valid path, adding $q = 3J$ blocks changes $\sum_x r_x^2$ by $O(KJ)$, adds $O(K + 1)$ triangles per new edge (hence $O((K + 1)J)$ total), and shifts $3B^2/n^2$ by $O(KJ/n + J^2/n^2) = O((K + 1)J/n)$, so $A(V) = A(U) + O((K + 1)J/n)$. Double counting pairs $(\text{ordered path}, \calS \supset V)$ gives
+\[
+  p(U) \left(\frac{n}{2}\right)^q \exp\!\left(O\!\left(\frac{q(K + J + 1)}{n}\right)\right)
+  \;=\; \sum_{\text{paths}} p(V).
+\]
+Applying~\eqref{eq:pU} once on the final extensions $V$ (so the uniform $1 + o(1)$ factor from Proposition~\ref{prop:td}(ii) enters once rather than $q$ times) and noting that the main factor per step is $\frac{n^2/2}{n/2}\cdot n^{-1} = 1$, we obtain~\eqref{eq:regularized-pU}.
+\end{proof}
+
+We now index compatible $K$-tuples by the exact set of classes containing each repeated block. For every subset $I \subseteq [K]$ with $|I| \ge 2$, let $b_I \in \mathbb{Z}_{\ge 0}$ count distinct blocks occurring in precisely the classes indexed by $I$. Set
+\begin{equation}
+  b \;:=\; \sum_I b_I, \qquad
+  l_i \;:=\; \sum_{I \ni i} b_I, \qquad
+  J \;:=\; \sum_I (|I| - 1) b_I, \qquad
+  \sum_{i=1}^K l_i \;=\; J + b \;\le\; 2J,
+  \label{eq:type-params}
+\end{equation}
+and let $Z_{\mathbf{b}}(\calS)$ count ordered $K$-tuples of parallel classes in $\calS$ with exact multiplicity vector $\mathbf{b} = (b_I)_{I \subseteq [K],\, |I| \ge 2}$. Recall $M = \sqrt{3}\,\ee^{1/3}(n/(2\ee^2))^r$ and $\lambda = 2/3$, and define
+\begin{equation}
+  \lambda_t \;:=\; \frac{2^t}{6}\, n^{2-t} \qquad (t \ge 2),
+  \label{eq:lambda-t}
+\end{equation}
+so that $\lambda_2 = \lambda$.
+
+\begin{lemma}[Uniform exact-type expectation for $J \le J_0$]
+\label{lem:exact-type}
+Assume Proposition~\ref{prop:td}(ii) and fix $0 < \delta < 1/200$. Uniformly over integers $1 \le K \le 2n^\delta$ and all multiplicity vectors $\mathbf{b}$ with $J \le J_0$,
+\begin{equation}
+  \frac{\Exp[Z_{\mathbf{b}}]}{M^K}
+  \;=\; \bigl(1 + o(1)\bigr)\,\ee^{-\lambda \binom{K}{2}}
+  \prod_{I : |I| \ge 2} \frac{\lambda_{|I|}^{b_I}}{b_I!}.
+  \label{eq:exact-type}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First plant the $b$ repeated triples, unordered within each type $I$. There are at most $(n^3/6)^b / \prod_I b_I!$ assignments; for the upper bound we retain only feasible assignments (linear overall and vertex-disjoint within each class $i$). Taking all $3b$ vertices distinct yields $(n)_{3b}/(6^b \prod_I b_I!) = (1 - O(b^2/n))(n^3/6)^b / \prod_I b_I!$, which is always feasible and satisfies $b^2/n \le J_0^2/n = o(1)$.
+
+For a fixed feasible plant, remove from class $i$ the $3l_i$ vertices covered by its planted triples and fill the remaining $h_i := n - 3l_i$ vertices with a partition $P_i'$ into triples, sequentially for $i = 1, \dots, K$. Initialize the forbidden graph with \emph{all} $3b$ planted pairs (including those belonging to future classes), and after selecting $P_i'$ add all pairs of $P_i'$ to the forbidden graph. This enforces compatibility and prevents any unintended overlap. At step $i$, before restricting to the $h_i$ remaining points there are $3b + \sum_{a < i}(n - 3l_a)$ forbidden edges; because every point participates in at most $K$ class slots, the forbidden graph has maximum degree at most $2K$, so deleting the $3l_i$ planted points of class $i$ removes at most $6K l_i$ edges. Hence the restricted forbidden graph has maximum degree at most $2K$ and $m_i = (i - 1)n + O(J + K l_i)$ edges. By the first-order log-avoidance bound of Lemma~\ref{lem:two-triple-switch} (using $h_i = n - O(J)$ and $\sum_i l_i \le 2J$), the product of step avoidance probabilities along every successful trajectory is
+\begin{equation}
+  \exp\!\left(-K(K - 1) + O\!\left(\frac{KJ + K^3}{n}\right)\right)
+  \;=\; \bigl(1 + o(1)\bigr)\,\ee^{-K(K - 1)}.
+  \label{eq:fill-prob}
+\end{equation}
+Averaging over the unbiased sequential proposal (as in Proposition~\ref{prop:partition-avoid}) preserves~\eqref{eq:fill-prob}. Meanwhile, since $T_{r-l}/T_r = \prod_{u=0}^{l-1} \binom{3(r-u)-1}{2}^{-1} = (2/n^2)^l \exp(O((l + l^2)/n))$, the unconstrained residual filling ratio satisfies
+\begin{equation}
+  \prod_{i=1}^K \frac{T_{r - l_i}}{T_r}
+  \;=\; \left(\frac{2}{n^2}\right)^{J+b} \exp\!\left(O\!\left(\frac{J + J^2}{n}\right)\right).
+  \label{eq:unconstrained-ratio}
+\end{equation}
+Combining planting,~\eqref{eq:fill-prob}, and~\eqref{eq:unconstrained-ratio}, the probability under $K$ independent uniform partitions of obtaining a compatible tuple of exact type $\mathbf{b}$ is
+\begin{equation}
+  \bigl(1 + o(1)\bigr)\,\ee^{-K(K-1)}
+  \prod_{I : |I| \ge 2} \frac{\bigl((2^{|I|}/6)n^{3 - 2|I|}\bigr)^{b_I}}{b_I!}.
+  \label{eq:pre-td-type}
+\end{equation}
+
+Now apply Lemma~\ref{lem:regularize} (whose exponent error is $o(1)$ for $J \le J_0$) and~\eqref{eq:AU-deficit}, where $\bigl((1-4K)J + \sum_x s_x^2\bigr)/n - 3J^2/n^2 = O(KJ/n + J^2/n^2) = o(1)$. Also note that Stirling's formula gives $T_r n^{-r} \ee^{1/3} = M(1 + O(1/n))$, so $(T_r n^{-r} \ee^{1/3})^K = (1 + O(K/n)) M^K = (1 + o(1)) M^K$. To control the non-block triangle factor $\ee^{-R/n}$: for the upper bound we use $\ee^{-R/n} \le 1$. For the lower bound, restrict to vertex-disjoint planted triples (so there are $0$ initial non-block triangles). Under the sequential filling proposal, each step $i$ creates $O(K^2)$ expected non-block triangles by closing wedges of the forbidden graph (at most $n\binom{2K}{2}$ wedges, each closed with probability $O(1/n)$), so $\Exp_{\rm prop}[R] = O(K^3)$. Because the step-product probability~\eqref{eq:fill-prob} varies by only $1 + o(1)$ across all successful histories, conditioning on compatibility preserves $\Exp[R \mid \text{compat}] = O(K^3)$, hence $\Exp[R/n \mid \text{compat}] = O(K^3/n) = o(1)$, and Jensen's inequality yields $\Exp[\ee^{-R/n} \mid \text{compat}] \ge 1 - o(1)$.
+
+Finally, in~\eqref{eq:regularized-pU} each tuple has $n^{Kr - |U|} = n^J = \prod_I n^{(|I| - 1)b_I}$ extra factor relative to $n^{-Kr}$, turning $(2^{|I|}/6)n^{3 - 2|I|}$ in~\eqref{eq:pre-td-type} into $(2^{|I|}/6)n^{2 - |I|} = \lambda_{|I|}$, while the constant exponent is
+\[
+  a_K - \frac{K}{3} - K(K - 1)
+  \;=\; \frac{2K^2 - K}{3} - \frac{K}{3} - K(K - 1)
+  \;=\; -\frac{2}{3}\binom{K}{2} \;=\; -\lambda\binom{K}{2}.
+\]
+This proves~\eqref{eq:exact-type}.
+\end{proof}
+
+\subsection{Large overlaps, moments, and proof of Theorem~\ref{thm:parallel-growing-k}}
+\label{sec:growing-k-proof}
+
+To sum~\eqref{eq:exact-type} and control small cells on the growing-dimensional overlap window, we bound the total contribution of tuples with overlap deficit $J > J_0$ at a rate much faster than $\ee^{-O(K^2)}$.
+
+\begin{lemma}[Large-overlap tail]
+\label{lem:large-overlaps}
+Assume Proposition~\ref{prop:td}(ii) and fix $0 < \delta < 1/200$. Let $W_K(\calS)$ count all ordered $K$-tuples of parallel classes in $\calS$ with total block overlap $J = Kr - |U| > J_0$. Uniformly over integers $1 \le K \le 2n^\delta$,
+\begin{equation}
+  \frac{\Exp[W_K]}{M^K} \;\le\; \exp\bigl(-\Omega(J_0 \log n)\bigr).
+  \label{eq:WK-tail}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the event $J > J_0$ into the intermediate range $J_0 < J \le J_1$ and the very large range $J > J_1$.
+
+\emph{Intermediate range $J_0 < J \le J_1$.} By~\eqref{eq:AU-upper} and Lemma~\ref{lem:regularize} (whose exponent error is uniformly $o(J)$ for $J \le J_1$, absorbed by replacing $n^J$ with $(\ee n)^J$), dropping the compatibility constraint bounds the normalized expected contribution from $J_0 < J \le J_1$ by
+\[
+  \ee^{O(K^2)}\,\Exp_{\rm part}\bigl[(\ee n)^J \one_{J > J_0}\bigr],
+\]
+where $\Exp_{\rm part}$ denotes expectation over $K$ independent uniform partitions $C_1, \dots, C_K$ of $[n]$ into triples. Write $J = \sum_{i=2}^K \eta_i$, where $\eta_i := \bigl|C_i \cap \bigcup_{a < i} C_a\bigr|$ is the number of blocks of $C_i$ already present in the preceding union $U_{i-1}$ (which has at most $Kr$ blocks). Conditioned on $U_{i-1}$, for any $u \ge 1$, expanding $(1 + (un - 1))^{\eta_i}$ over subsets of blocks of $C_i \cap U_{i-1}$ (which must be pairwise vertex-disjoint, and any $j$ disjoint blocks occur in $C_i$ with probability $T_{r-j}/T_r$) yields
+\[
+  \Exp_{\rm part}\bigl[(un)^{\eta_i} \mid U_{i-1}\bigr]
+  \;\le\; \sum_{j=0}^r \binom{Kr}{j} (un)^j \frac{T_{r-j}}{T_r}
+  \;\le\; \sum_{j=0}^r \frac{(3\ee^2 u K)^j}{j!}
+  \;\le\; \exp(3\ee^2 u K),
+\]
+using the Section~\ref{sec:inputs} bound $\binom{r}{j} n^j T_{r-j}/T_r \le (3\ee)^j / j!$ together with $(Kr)_j / (r)_j \le (\ee K)^j$ (from $(r)_j \ge (r/\ee)^j$). Iterating conditional expectations over $i = 2, \dots, K$ gives $\Exp_{\rm part}[(un)^J] \le \exp(3\ee^2 u K^2)$. Setting $u := \ee n^{1/100}$ and applying $(\ee n)^J \one_{J > J_0} \le n^{-J_0/100} (un)^J$ bounds the intermediate contribution by
+\[
+  \exp\!\left(O(K^2) + 3\ee^2 u K^2 - \frac{J_0 \log n}{100}\right)
+  \;=\; \exp\bigl(-\Omega(J_0 \log n)\bigr),
+\]
+since $u K^2 = O(n^{1/100 + 2\delta}) = o(n^{1/50}) \ll J_0$.
+
+\emph{Very large range $J > J_1$.} Here we work deterministically inside every fixed $\calS \in \STS(n)$ and dispense with Proposition~\ref{prop:td} completely. Let $V' \subseteq [n]$ have size $v$ with $3 \mid v$; the triples of $\calS$ contained in $V'$ form a linear triple system of maximum degree at most $d := (n-1)/2$. We claim that the number of perfect matchings of $V'$ in $\calS$ is at most
+\begin{equation}
+  \exp\!\left(v \int_0^1 t^2 \log\bigl(1 + (d - 1)t^6\bigr)\,dt\right)
+  \;\le\; \exp\!\left(\frac{v}{3}\bigl(\log(n/2) - 2\bigr) + O(\sqrt{n})\right).
+  \label{eq:kahn-entropy}
+\end{equation}
+Indeed, if at least one matching exists, sample a uniform matching $\mathcal{M}$ and independent $\mathrm{Unif}[0, 1]$ vertex labels, and expose the matching triple of each still-uncovered vertex in decreasing order of label. Covered vertices contribute $0$ to the conditional entropy; an uncovered vertex $x$ with label $t$ contributes at most $\log(1 + N_x)$, where $N_x$ counts alternative triples $xab \in \calS \setminus \mathcal{M}$ inside $V'$ whose vertices $a, b$ are also uncovered. Given $\mathcal{M}$, vertex $x$ has the largest label in its matching triple $M_x$ with probability $t^2$. For any alternative triple $xab \in \calS \setminus \mathcal{M}$, linearity forces the three matching triples $M_x, M_a, M_b$ to be pairwise distinct and hence disjoint (if $M_a = M_b$, then $M_a$ meets $xab$ in $\{a, b\}$, forcing $M_a = xab \in \mathcal{M}$; similarly $M_a, M_b \ne M_x$). Thus $a$ and $b$ are uncovered if and only if all six labels in $M_a \cup M_b$ lie below $t$, which holds conditionally with probability $t^6$ independently of $M_x$. Since there are at most $d - 1$ alternatives at $x$, Jensen's inequality and the entropy chain rule give the integral in~\eqref{eq:kahn-entropy}. Substituting $s = t^3$ and $a = \sqrt{d-1}$ evaluates the integral to $\frac{1}{3}\bigl(\log d - 2 + 2\arctan(a)/a\bigr) = \frac{1}{3}(\log(n/2) - 2) + O(n^{-1/2})$, establishing~\eqref{eq:kahn-entropy}.
+
+Now, inside any fixed $\calS \in \STS(n)$, given any union of the first $i - 1$ classes (at most $Kr$ blocks), choosing $j$ old blocks for $C_i$ and applying~\eqref{eq:kahn-entropy} to the remaining $v = n - 3j$ points bounds the number of choices for $C_i$ with $\eta_i = j$ by
+\[
+  \binom{Kr}{j} \exp\!\left(\frac{n - 3j}{3}\bigl(\log(n/2) - 2\bigr) + O(\sqrt{n})\right)
+  \;\le\; M\,\ee^{O(\sqrt{n})}\binom{Kr}{j}\left(\frac{2\ee^2}{n}\right)^j
+  \;\le\; M\,\ee^{O(\sqrt{n})}\frac{(C_1 K)^j}{j!}
+\]
+for an absolute constant $C_1$. Weighting each step by $n^{j/10}$, summing over $j \ge 0$, taking the product over $K$ steps, and dividing by $M^K n^{J_1/10}$ bounds the normalized $J > J_1$ count deterministically for every $\calS \in \STS(n)$ by
+\[
+  \exp\!\left(O(K\sqrt{n} + K^2 n^{1/10}) - \frac{J_1 \log n}{10}\right)
+  \;=\; \exp\bigl(-\Omega(J_1 \log n)\bigr),
+\]
+since $K\sqrt{n} = O(n^{1/2+\delta})$ and $K^2 n^{1/10} = O(n^{1/10 + 2\delta})$ are both $o(n^{2/3})$. Combining both ranges proves~\eqref{eq:WK-tail}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parallel-growing-k}]
+Set $c_K := \ee^{-\lambda \binom{K}{2}} = \ee^{-K(K-1)/3}$. For any $1 \le K \le 2n^\delta$, the total intensity of multiplicity types with $|I| \ge 3$ in~\eqref{eq:exact-type} is
+\[
+  \sum_{t=3}^K \binom{K}{t}\lambda_t
+  \;\le\; \sum_{t=3}^K \frac{K^t}{t!}\,\frac{2^t}{6}\,n^{2-t}
+  \;=\; O\!\left(\frac{K^3}{n}\right) \;=\; o(1).
+\]
+Summing~\eqref{eq:exact-type} over all $\mathbf{b}$ with $J \le J_0$: the unrestricted sum over all $\mathbf{b}$ equals $c_K \exp\bigl(\lambda\binom{K}{2} + O(K^3/n)\bigr) = 1 + o(1)$. Under independent Poisson random variables $B_I \sim \mathrm{Pois}(\lambda_{|I|})$, the probability that any $B_I$ with $|I| \ge 3$ is nonzero is $O(K^3/n) = o(1)$, while $\sum_{|I|=2} B_I \sim \mathrm{Pois}(\lambda\binom{K}{2})$ has mean $O(K^2) = o(J_0)$, so truncating at $J \le J_0$ removes a $o(1)$ fraction. Combining nonnegativity, Lemma~\ref{lem:exact-type}, and Lemma~\ref{lem:large-overlaps} gives $\Exp[(X/M)^K] = 1 + o(1)$. Applying this at $K = k$ and $K = 2k$ yields $\Exp\bigl[((X/M)^k - 1)^2\bigr] = o(1)$, proving $(X/M)^k \to 1$ in $L^2$.
+
+For $D_k$, only $\mathbf{b} = \mathbf{0}$ contributes to $\Exp[D_k]$, so Lemma~\ref{lem:exact-type} gives $\Exp[D_k]/M^k = (1 + o(1))c_k$. For $\Exp[D_k^2]$, we count ordered $2k$-tuples whose first $k$ classes are mutually block-disjoint and whose last $k$ classes are mutually block-disjoint; the only permitted multiplicity types are the $k^2$ cross doubles $\{a, k + b\}$ ($1 \le a, b \le k$), whose total Poisson mean is $\lambda k^2 = O(k^2) = o(J_0)$. Summing~\eqref{eq:exact-type} over these types with $J \le J_0$ and adding the tail $\Exp[W_{2k}]/M^{2k} \le \exp(-\Omega(J_0 \log n)) = o(c_k^2)$ (since $k^2 = O(n^{2\delta}) = o(J_0)$) gives
+\[
+  \frac{\Exp[D_k^2]}{M^{2k}}
+  \;=\; \bigl(1 + o(1)\bigr)\, c_{2k}\,\ee^{\lambda k^2} + o(c_k^2)
+  \;=\; \bigl(1 + o(1)\bigr)\, c_k^2,
+\]
+using the identity $c_{2k}\,\ee^{\lambda k^2} = \exp\bigl(-\frac{2}{3}\binom{2k}{2} + \frac{2}{3}k^2\bigr) = c_k^2$. Thus $D_k / (M^k c_k) \to 1$ in $L^2$, and dividing by $(X/M)^k \to 1$ in $L^2$ gives $D_k / X^k = (1 + o_\Prob(1))\,\ee^{-k(k-1)/3}$, completing part~(i).
+
+For part~(ii), define the overlap window
+\[
+  \mathcal{W} \;:=\; \left\{\mathbf{j} = (j_{ab})_{1 \le a < b \le k} \in \mathbb{Z}_{\ge 0}^{\binom{k}{2}}
+  \;:\; |\mathbf{j}| := \sum_{a < b} j_{ab} \le J_0^{1/2}\right\},
+\]
+and write $\pi_{\mathbf{j}} := c_k \prod_{a < b} \lambda^{j_{ab}} / j_{ab}!$ for the $\mathrm{Pois}(\lambda)^{\otimes \binom{k}{2}}$ mass function. Since $k^2 = O(n^{2\delta}) = o(J_0^{1/2})$ (as $2\delta < 1/100 < 1/40$), we have $\pi(\mathcal{W}^c) = \Prob\bigl(\mathrm{Pois}(\lambda\binom{k}{2}) > J_0^{1/2}\bigr) = o(1)$. For $\mathbf{j} \in \mathcal{W}$, let $Y_{\mathbf{j}}(\calS)$ count ordered $k$-tuples of parallel classes in $\calS$ with pairwise block-overlap vector $\mathbf{j}$ and no block shared by three or more classes. By Lemma~\ref{lem:exact-type}, $\Exp[Y_{\mathbf{j}}]/M^k = (1 + o(1))\pi_{\mathbf{j}}$ uniformly over $\mathbf{j} \in \mathcal{W}$.
+
+For the second moment $\Exp[Y_{\mathbf{j}}^2]$ we need only an upper bound. In a pair of $k$-tuples counted by $Y_{\mathbf{j}}^2$ (viewed as a $2k$-tuple split into halves $\{1, \dots, k\}$ and $\{k+1, \dots, 2k\}$), every block meets each half in at most two classes, so every type $I \subseteq [2k]$ with $|I| \ge 2$ is either an internal double, a cross double, a mixed triple (one internal pair $e$ in one half and one class $v$ in the other), or a mixed quadruple (one internal pair $e$ in the first half and one internal pair $e'$ in the second). Without mixed triples or quadruples, the internal double counts are fixed to $\mathbf{j}$ in both halves and the $k^2$ cross doubles are free, yielding $(1 + o(1)) c_{2k} \ee^{\lambda k^2} \prod_e (\lambda^{j_e}/j_e!)^2 = (1 + o(1))\pi_{\mathbf{j}}^2$ via~\eqref{eq:exact-type}. Allowing mixed types, if $a_e$ units of a prescribed internal pair $e$ are absorbed into mixed types, reducing $j_e$ to $j_e - a_e$ multiplies its internal double weight by $(j_e)_{a_e}/\lambda^{a_e} \le (j_e/\lambda)^{a_e}$ (with impossible reductions $a_e > j_e$ contributing $0$). Each mixed triple on $(e, v)$ therefore carries effective weight at most $\lambda_3 (j_e / \lambda) = 2j_e / n$, and each mixed quadruple on $(e, e')$ carries effective weight at most $\lambda_4 (j_e / \lambda)(j_{e'}/\lambda) = 6 j_e j_{e'} / n^2$. Dropping the cutoff $J \le J_0$ and the constraints $a_e \le j_e$ in the upper sum, all mixed types together multiply the double-only expression by at most
+\[
+  \exp\!\left(2k \sum_e \frac{2j_e}{n} + \sum_{e, e'} \frac{6 j_e j_{e'}}{n^2}\right)
+  \;=\; \exp\!\left(\frac{4k|\mathbf{j}|}{n} + \frac{6|\mathbf{j}|^2}{n^2}\right)
+  \;=\; 1 + o(1)
+\]
+uniformly over $\mathbf{j} \in \mathcal{W}$ (since $k|\mathbf{j}|/n \le n^{\delta + 1/40 - 1} = o(1)$ and $|\mathbf{j}|^2/n^2 \le n^{1/20 - 2} = o(1)$). For the tail $J > J_0$, using $\prod_{a < b} j_{ab}! \le |\mathbf{j}|!$ gives
+\[
+  \pi_{\mathbf{j}}^2 \;\ge\; c_k^2 \frac{\lambda^{2|\mathbf{j}|}}{(|\mathbf{j}|!)^2}
+  \;=\; \exp\bigl(-O(k^2 + J_0^{1/2}\log J_0)\bigr)
+\]
+on $\mathcal{W}$, so Lemma~\ref{lem:large-overlaps} gives $\Exp[W_{2k}]/M^{2k} = o(\pi_{\mathbf{j}}^2)$ uniformly on $\mathcal{W}$. Combining both parts yields $\Exp[(Y_{\mathbf{j}}/M^k)^2] \le (1 + o(1))\pi_{\mathbf{j}}^2$, hence $\Var(Y_{\mathbf{j}}/M^k) = o(\pi_{\mathbf{j}}^2)$ and
+\[
+  \Exp\!\left|\frac{Y_{\mathbf{j}}}{M^k} - \pi_{\mathbf{j}}\right| \;=\; o(1)\,\pi_{\mathbf{j}}
+\]
+uniformly for $\mathbf{j} \in \mathcal{W}$.
+
+Finally, let $q_{\mathbf{j}}$ denote the conditional probability $\Prob(\mathbf{O}(\calS) = \mathbf{j} \mid \calS)$. On the high-probability event $\{X(\calS) > 0\}$, every $\mathbf{j}$ satisfies $q_{\mathbf{j}} \ge Y_{\mathbf{j}} / X^k$, and therefore
+\begin{equation}
+  d_{\mathrm{TV}}(q, \pi)
+  \;=\; \sum_{\mathbf{j}} (\pi_{\mathbf{j}} - q_{\mathbf{j}})_+
+  \;\le\; \pi(\mathcal{W}^c)
+  + \sum_{\mathbf{j} \in \mathcal{W}} \left|\pi_{\mathbf{j}} - \frac{Y_{\mathbf{j}}}{M^k}\right|
+  + \left|1 - \frac{M^k}{X^k}\right| \sum_{\mathbf{j} \in \mathcal{W}} \frac{Y_{\mathbf{j}}}{M^k}.
+  \label{eq:tv-oneline}
+\end{equation}
+On the right-hand side of~\eqref{eq:tv-oneline}, $\pi(\mathcal{W}^c) = o(1)$; the second term has expectation $o(1)\sum_{\mathbf{j} \in \mathcal{W}} \pi_{\mathbf{j}} = o(1)$ and hence tends to $0$ in $L^1$; and in the third term, $|1 - M^k/X^k| \xrightarrow{\Prob} 0$ by part~(i) while $\sum_{\mathbf{j} \in \mathcal{W}} Y_{\mathbf{j}}/M^k \to 1$ in $L^1$. Thus $d_{\mathrm{TV}}(q, \pi) \xrightarrow{\Prob} 0$, proving~\eqref{eq:growing-k-tv}.
+\end{proof}
+
+% =============================================================================
+\section{A Restricted Factorial-Moment Proof of the Joint CLT}
+\label{sec:clt}
+% =============================================================================
+
+We now prove the distributional convergence~\eqref{eq:joint-clt} in Theorem~\ref{thm:clt} directly from~\eqref{eq:pU}, avoiding any upper bound on unrestricted high moments.
+
+First note the elementary structural consequences of minimality. Every minimal type $H$ is connected in its block-intersection graph: otherwise summing the excess (points minus blocks) over components gives at least $2 + 2 = 4$, contradicting $v - b = 2$. The same componentwise excess sum shows that any proper subset of $s$ blocks with $d$ components covers at least $s + 2d$ points, and if $s \ge 2$ at least $s + 3$ points. In particular, two linear blocks cover at least $5$ points and three cover at least $6$, so $b \ge 4$ for every minimal type, and no minimal type occurs properly inside another. Throughout this section, all implicit constants may depend on the fixed list $(H_1, \dots, H_d)$ and on a fixed upper bound on $K/n$, where $K = \sum_i k_i$.
+
+\subsection{A weighted sequential placement process}
+
+Fix a word of types of length $K = \sum_{i=1}^d k_i$ with multiplicities $k_i = O(n)$. Set the block-degree cap $L := \lceil \log^2 n \rceil$. An ordered $K$-tuple of copies of the prescribed types in $\calS$ is called \emph{retained} if at every step the incoming copy is compatible with the union of preceding copies, shares at most one block with that union, and the resulting union has maximum block degree at most $L$. In particular, retained tuples have no repeated copies. Let $W$ count retained tuples inside $\calS$. We claim
+\begin{equation}
+  \Exp[W] \;=\; \bigl(1 + o(1)\bigr)\prod_{i=1}^d m_i^{k_i}.
+  \label{eq:EW-claim}
+\end{equation}
+
+At a prefix with union $U$ of $B = |U|$ blocks and maximum block degree at most $L$, draw a uniformly random injection of the next type $H$ (with parameters $b, v, a$ and $A_0 := \sum_{x \in V(H)} r_H(x)^2 - t_3(\partial H)$). Assign the injection weight $w = 0$ if it conflicts with $U$ or shares two or more blocks with $U$, and otherwise weight
+\[
+  w \;:=\; n^s \exp\!\bigl\{A(U \cup H) - A(U) - A_0 / n\bigr\},
+  \qquad s := |U \cap H| \in \{0, 1\}.
+\]
+Before censoring crossings of the degree cap, we verify uniformly over all prefixes below or at the cap that
+\begin{equation}
+  \Exp_{\rm inj}[w] \;=\; 1 + O\!\left(\frac{(1 + L)^C}{n^2}\right)
+  \label{eq:step-norm}
+\end{equation}
+for a fixed constant $C$. Indeed, there are $3b$ incoming pairs and $3B$ old pairs, so the expected number of pair hits is $18 b B / (n)_2$. Two distinct incoming pairs meeting at a vertex both hit with probability $O(BL/n^3)$, and two disjoint incoming pairs both hit with probability $O(B^2/n^4)$. Hence the no-hit event has probability $1 - 18 b B / n^2 + O((1+L)/n^2)$. On the no-hit event, the exponent difference is
+\[
+  \frac{2\langle r_U, r_H \rangle}{n} - \frac{6bB}{n^2} - \frac{3b^2}{n^2} - \frac{T_{\rm mixed}}{n},
+\]
+whose absolute value is $O((1+L)/n)$ since any mixed triangle either uses an incoming wedge or extends an incoming edge by an old common neighbor. Its mixed-triangle mean on the no-hit event is $O((B + BL)/n^2)$ by counting old edges and old wedges. The unrestricted expected dot product is $9bB/n$, and the loss on the hit event is $O(L/n)$. Taylor expansion therefore gives the no-hit contribution
+\[
+  1 + (-18 + 18 - 6)\frac{bB}{n^2} + O\!\left(\frac{(1 + L)^2}{n^2}\right).
+\]
+For the single-block-match contribution ($s = 1$), the expected number of shared blocks is $6bB/(n)_3$. Conditioned on matching one specified incoming block to one specified old block, every other incoming pair has at least one fresh endpoint, so the probability of any further hit is $O((1+L)/n)$ by the degree cap, and the remaining exponent is still $O((1+L)/n)$. Thus the compatible single-match mass is $+6bB/n^2 + O((1+L)^2/n^2)$. Adding the two contributions cancels the $bB/n^2$ terms identically (Lean: \texttt{placement\_normalizer\_cancellation}), proving~\eqref{eq:step-norm}.
+
+Normalize the step weights at every step and stop if the degree cap $L$ is crossed. Before stopping, the conditional probability that the incoming placement uses a specified vertex is $O(1/n)$ (combining the uniform no-hit bound and the total single-match mass), and each hit increases its block degree by at most $b_{\max}$. Setting $\ell := \lfloor L / b_{\max} \rfloor$, a union bound over all $n$ vertices and $\binom{K}{\ell}$ step sets bounds the cap-crossing probability by $n\binom{K}{\ell}(C'/n)^\ell = o(1)$. (This holds equally when $K = 0$.) By~\eqref{eq:step-norm}, the product of step normalizers over all $K = O(n)$ steps is uniformly $1 + o(1)$. Multiplying the step weights telescopes identically to
+\[
+  n^{\sum b_i k_i - |U_{\rm end}|}\exp\!\left(A(U_{\rm end}) - \frac{1}{n}\sum_{i=1}^d k_i A_{0i}\right).
+\]
+Because every unstopped trajectory satisfies $\max_x r_{U_{\rm end}}(x) \le L$ and $2L \le n^{1/301}$ for all large $n$, we apply~\eqref{eq:pU} \emph{once at termination}. Converting injections to unordered copies yields
+\[
+  \Exp[W] \;=\; \bigl(1 + o(1)\bigr)\prod_{i=1}^d \left(\frac{(n)_{v_i}}{a_i n^{b_i}}\ee^{A_{0i}/n}\right)^{k_i}.
+\]
+Since $(n)_{v_i} = n^{v_i}\bigl(1 - \binom{v_i}{2}/n + O(n^{-2})\bigr)$ and $v_i - b_i = 2$, each parenthesis equals $m_i(1 + O(n^{-2}))$, establishing~\eqref{eq:EW-claim}.
+
+\subsection{Uniform typicality under planting}
+
+Let $U$ be any retained union (or the empty system), and let $V$ be any fixed bounded enlargement of $U$. Conditional on $V \subset \calS$, adding $q$ distinct compatible new blocks has probability $(1+o(1))n^{-q}$ uniformly (and at most $2n^{-q}$), by~\eqref{eq:pU} and $|\Delta A| = O((L+1)/n)$. Write $\polylog n$ for a fixed power of $1 + \log n$ that may vary from line to line.
+
+For an incoming minimal pattern $H$ ($b$ blocks, $v = b+2$ points) having an exact overlap of $s \ge 1$ blocks on $u$ points in $d$ connected components with $V$, there are at most $O(n^d \polylog n)\, n^{v-u}$ injections: pick one initial block per component from $O(n)$ blocks of $V$, traverse a spanning tree of each component using at most $O(L+1)$ choices per next block and bounded orientations, and choose the remaining $v - u$ labels freely. Multiplying by $O(n^{-b+s})$ for the unshared blocks yields a conditional expectation contribution of
+\begin{equation}
+  O\!\left(n^{2 + d + s - u}\polylog n\right) \;=\; O(n\polylog n),
+  \label{eq:overlap-est}
+\end{equation}
+even for full overlap ($s = b$, $u = b+2$, $d = 1$). Anchoring a component to a specified point or old block removes its factor of $n$. Applying~\eqref{eq:overlap-est} sequentially yields three uniform estimates under planting $U \subset \calS$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+  \item $Y_i / n^2 \to 1/a_i$ in probability uniformly in $U$: non-overlapping injections avoid all old pairs with probability $1 - O(1/n)$ and give the main term $n^2/a_i$,~\eqref{eq:overlap-est} bounds overlapping terms by $O(n\polylog n)$, and repeating with one additional planted copy gives $\Exp[Y_i^2 \mid U] = (1+o(1))n^4/a_i^2$.
+  \item For every fixed integer $p \ge 1$, the $p$-th moment of the number $Y_x$ of copies through a specified point $x$ is $O_p(n^p)$, while the $p$-th moment of the number of copies through a specified present block or through any specified pair of points (covered or uncovered) is $O_p(\polylog n)$. Moreover, for the \emph{growing} moment $p = \lceil \log n \rceil$, drawing $p$ copies through $x$ keeps degrees at $O(L + p) = O(\log^2 n)$, so each sequential step remains uniformly within~\eqref{eq:pU} with conditional ratio at most $2n^{-q}$, fresh contribution at most $Cn$, and anchored overlap at most $(1+L+p)^{C'}$; thus $\Exp[Y_x^p \mid U] \le (Cn)^p$, and Markov plus a union bound over all $n$ points gives $\Prob(\max_x Y_x > n\log n \mid U) \le n(C/\log n)^{\log n} = o(1)$.
+  \item Let $J$ count ordered pairs of distinct copies across $(H_1, \dots, H_d)$ sharing at least two blocks. Then $\Exp[J \mid U] = O(n\polylog n)$. Indeed, if the first copy $A$ shares a block with $U$, it contributes $O(n\polylog n)$ in expectation and the second is anchored to a block of $A$. If $A$ is block-disjoint from $U$, consider the exact overlap of the second copy $B$ with $U \cup A$:
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+    \item If the overlap is proper ($s \ge 2$ shared blocks in $d$ components on $u$ points), at least one component is anchored to $A$; for $d = 1$ minimality gives $u \ge s+3$, while for $d \ge 2$ we have $u \ge s+2d$, so both cases cost $O(n^{-1}\polylog n)$ per first copy $A$, hence $O(n\polylog n)$ total.
+    \item If $B$ is fully contained in $U \cup A$, then by minimality and distinctness $B$ cannot lie wholly in $A$, so $B$ partitions into $s \ge 2$ blocks from $A$ (on $u \ge s+3$ points) and $t \ge 1$ blocks from $U$ (on $z \ge t + 2d$ points in $d \ge 1$ components). Their shared vertex count is $h = u + z - (s + t + 2) \ge 1 + 2d$. Selecting the $U$-portion first in $O(n^d\polylog n)$ ways fixes $h$ vertex labels of $A$ (bounded choices of identifications), so $A$ contributes at most $O(n^{2-h})$ including its probability, giving $O(n^{1-d}\polylog n) = O(\polylog n)$.
+  \end{itemize}
+\end{enumerate}
+
+Define the typicality event $G$ by: $n^2/(2a_i) \le Y_i \le 2n^2/a_i$ for all $i$, $\max_x Y_x \le n\log n$, maximum copies through any pair of points at most $n^{1/8}$, and $J \le n^{3/2}$. Using (1), the growing-moment bound in (2), fixed moment $p > 24$ for pairs, and Markov's inequality for $J$, we obtain uniformly over all retained unions $U$:
+\begin{equation}
+  \inf_U \Prob(G \mid U \subset \calS) \;\longrightarrow\; 1.
+  \label{eq:inf-G}
+\end{equation}
+
+\subsection{Recovering the joint Gaussian Laplace transform}
+
+Fix any $\calS \in G$, and sample $k_i$ copies of each type $H_i$ uniformly without replacement in word order. At each step, any given point is hit with conditional probability at most $C(\log n)/n$, so the binomial union bound gives $o(1)$ for crossing the degree cap $L$. The probability that two selected copies share at least two blocks is $O(J/n^2) = O(n^{-1/2}) = o(1)$. The only other failure mode is a step sharing at least two blocks with the previous union supplied by two \emph{distinct} earlier copies; each receiving copy has at most $C(n^{1/8})^2 = Cn^{1/4}$ ordered pairs of suppliers (by the pair bound), and selecting any specified triple of distinct copies has probability $O(n^{-3})$, giving $O(n^2 \cdot n^{1/4} \cdot n^{-3}) = O(n^{-3/4}) = o(1)$ in total. Hence, uniformly on $G$,
+\[
+  W \;=\; \bigl(1 + o(1)\bigr)\prod_{i=1}^d (Y_i)_{k_i}.
+\]
+Summing~\eqref{eq:inf-G} over retained tuples with their inclusion probabilities gives $\Exp[W\one_G] = (1 + o(1))\Exp[W]$, so the truncation loses no mass under the factorial tilt. Combining with~\eqref{eq:EW-claim} yields
+\begin{equation}
+  \Exp\!\left[\one_G \prod_{i=1}^d \frac{(Y_i)_{k_i}}{m_i^{k_i}}\right] \;\longrightarrow\; 1.
+  \label{eq:tilt-limit}
+\end{equation}
+
+Set $Z_i := (Y_i - m_i)/n$. For any fixed nonnegative vector $(t_1, \dots, t_d) \in [0, \infty)^d$, choose $k_i := \lfloor t_i m_i / n \rfloor$. On compact subsets of $Z \in \mathbb{R}^d$, summing $\log\bigl(1 + (nZ_i - r)/m_i\bigr)$ over $0 \le r < k_i$ shows that $\prod_i (Y_i)_{k_i}/m_i^{k_i}$ converges uniformly to $\exp\!\bigl(\sum_i t_i Z_i - \sum_i t_i^2/(2a_i)\bigr)$. On $G$, since $Y_i \ge n^2/(2a_i)$ and $k_i = O(n)$, we have $((Y_i)_{k_i})^2/(Y_i)_{2k_i} \le \ee^{O(k_i^2/Y_i)} = O(1)$, so the square of the integrand is bounded by a fixed multiple of the product at orders $2k_i$; thus~\eqref{eq:tilt-limit} implies uniform integrability.
+
+Coordinate tightness follows directly from one-coordinate tests ($t_i = t > 0$, others $0$): monotonicity and~\eqref{eq:tilt-limit} bound $\Prob(Z_i \ge R) \le (1 + o(1))\ee^{-tR + t^2/(2a_i)}$ (excluding escape to $+\infty$). Passing to a weak limit $\nu$ of $Z_i$ on the compactified line $[-\infty, +\infty]$, the test function vanishes at $-\infty$ for every $t > 0$ by monotonicity, so uniform integrability gives $\int_{\mathbb{R}} \ee^{tz}\,\mathrm{d}\nu(z) = \ee^{t^2/(2a_i)}$. Letting $t \downarrow 0$ under the integrable dominating function $1 + \ee^z$ gives $\nu(\mathbb{R}) = 1$, ruling out escape to $-\infty$. Coordinate tightness implies joint tightness. Every subsequential weak limit $Z = (Z_1, \dots, Z_d)$ therefore has Laplace transform $\Exp[\ee^{\langle t, Z\rangle}] = \exp\bigl(\sum_i t_i^2/(2a_i)\bigr)$ on $[0, \infty)^d$. Exponentially tilting $Z$ by an interior point $t_0 \in (0, \infty)^d$ defines a probability law whose moment generating function is uniquely specified in a neighborhood of $0$, hence equals the tilted Gaussian; undoing the tilt proves~\eqref{eq:joint-clt}.
+
+% =============================================================================
+\section{Lower Tails and Convergence of All Mixed Moments}
+\label{sec:moments}
+% =============================================================================
+
+Positive Laplace transforms alone do not guarantee convergence of lower-tail moments. In this section we prove independently of Section~\ref{sec:clt} that for every minimal configuration $H$ and every fixed even integer $p \ge 2$,
+\begin{equation}
+  \Exp\!\left[\left|Y_H(\calS) - \frac{n^2}{a_H}\right|^p\right] \;=\; O_p(n^p).
+  \label{eq:even-moments}
+\end{equation}
+By H\"older's inequality,~\eqref{eq:even-moments} supplies uniform integrability for every fixed monomial in $\bigl((Y_i - m_i)/n\bigr)_{i=1}^d$ (since $m_i - n^2/a_i = O(n)$), which upgrades~\eqref{eq:joint-clt} to the mixed-moment convergence~\eqref{eq:mixed-moments} and completes the proof of Theorem~\ref{thm:clt}.
+
+\subsection{Packing inputs from the companion \texorpdfstring{$\TD$}{TD} source}
+
+Work on a packing ground set of size $N$, with parameter $k \asymp N^{1/200}$, a forbidden simple graph $F$ of maximum degree $\Delta(F) = O(k)$, and a free-degree sequence $d_i = k + O(1)$ equal to $k$ except on $O(k^2)$ points. Let $\Omega(F, d)$ denote any nonempty class of triangle packings on $[N]$ whose uncovered edges partition into $F$ and a disjoint free simple graph $A$ with degree sequence $d$, equipped with the uniform probability measure. Write $h := \frac{1}{N}\sum_i d_i$, $\rho := h/N$, $\varphi_i := \deg_F(i)$, and $\bar\varphi := \frac{1}{N}\sum_i \varphi_i$. A \emph{prescription} $B = (T, E)$ consists of boundedly many distinct blocks $T$ and free pairs $E$ with pairwise disjoint pair sets avoiding $F$; its weight is $w(B) := N^{-|T|}\rho^{|E|}$. Incompatible prescriptions have probability zero.
+
+We import two packing results from~\cite{KurzTD2026} (\texttt{sec03\_\allowbreak tests.tex}, \texttt{sec04\_\allowbreak locallaw.tex}, and \texttt{sec07\_\allowbreak alltests.tex}):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Spectral norm test (\texttt{prop:alltests}):} For every fixed $K > 0$, outside an exceptional event of probability $O_K(N^{-K})$,
+  \begin{equation}
+    \left\|\frac{A}{h} - \frac{J}{N}\right\| \;\le\; C\, h^{-1/10}\log N,
+    \label{eq:norm-bound}
+  \end{equation}
+  where $J$ is the $N \times N$ all-ones matrix.
+  \item \emph{Local law (\texttt{lem:crude}, \texttt{thm:local}, and \texttt{prop:alltests}):} For every bounded prescription $B$, $\Prob(B) = O(w(B))$. For a compatible bounded block-only prescription $T$ ($b = |T|$ blocks, pair graph $G = \partial T$, degrees $g_i = \deg_G(i)$, centered free degrees $\sigma_i = d_i - h$),
+  \begin{equation}
+  \begin{split}
+    N^b \Prob(T) \;=\; 1 + \frac{1}{N}\!\biggl\{&\sum_i\!\left[\tfrac{1}{2}\binom{g_i}{2} - \tfrac{1}{2}g_i\sigma_i + \tfrac{1}{2}\varphi_i g_i\right]
+    - \frac{1}{h}\sum_{ij \in G} \sigma_i \sigma_j \\
+    &+ \left(\tfrac{3}{2} - h - \bar\varphi\right)b - \bigl[t_3(G \cup F) - t_3(F)\bigr]\biggr\}
+    + O\!\left(\frac{1}{N}\right),
+  \end{split}
+    \label{eq:packing-local}
+  \end{equation}
+  since $X = O(1)$ and $\Delta = O(h)$ give error $X\Delta/(hN) + h^2/N^2 = O(1/N)$ and the all-tests failure probability is negligible.
+\end{itemize}
+
+Averaging~\eqref{eq:packing-local} over all copies of a minimal pattern $H$ in the packing gives
+\begin{equation}
+  \Exp[Y_H] \;=\; \frac{N^2}{a_H}\!\left(1 - \frac{b_H(h + \bar\varphi)}{N} + O\!\left(\frac{1}{N}\right)\right).
+  \label{eq:packing-mean}
+\end{equation}
+Indeed, the probability that a random injection hits $F$ is $3b_H\bar\varphi/(N-1) + O(k^2/N^2)$ (canceling the mean of $\frac{1}{2}\sum_i \varphi_i g_i = 3b_H\bar\varphi + O(k^2/N)$), mixed triangles have mean $O((k^2+k)/N)$, all remaining terms except $-(h+\bar\varphi)b_H$ have bounded expectation, and $(N)_{v_H} = N^{v_H}(1 + O(1/N))$.
+
+\subsection{Homogeneous signed contraction and moment bootstrap}
+
+Notice that TD's Proposition \texttt{prop:contraction} treats the specific defect $\Prob - \widehat{M}$ under $\delta \le 1$ with fixed chain length, whereas our signed moment arrays carry polynomial initial growth $\delta = N^{A_*}$. We therefore use the homogeneous signed contraction stated as Lemma~4.10 (\texttt{lem:hom-contraction}, analytic extension outside Lean) in version~2.1 of~\cite{KurzTD2026}, which we reproduce here with explicit parameter order for self-containment.
+
+\begin{lemma}[Homogeneous signed alternating-path contraction]
+\label{lem:hom-contraction}
+Work in the packing regime of Section~4.1, and fix real parameters $A_* \ge 0$ and $\lambda = \lambda(N) \ge N^{-2}$. Suppose $D(B)$ is a real-valued array on bounded prescriptions $B$ satisfying $D(\emptyset) = 0$ and $D(B) = 0$ for incompatible $B$, together with:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+  \item \emph{Polynomial initial bound:} $|D(B)| \le C_{|B|} w(B) N^{A_*}$ for every bounded prescription $B$.
+  \item \emph{Approximate marginals:} summing an added free pair $uv$ over unused pairs at $u$ yields $(d_u - e_u(B))D(B) + O_{|B|}(w(B)h\lambda)$, and summing an added block $xuv$ over $v$ at an unused nonforbidden pair $xu$ yields $D(B) - D(B + xu) + O_{|B|}(w(B)\lambda)$.
+  \item \emph{Marked paired-toggle discrepancy:} for every paired toggle bijection $B_+ \leftrightarrow B_-$ of bounded size (defined in the proof below), $|D(B_+) - D(B_-)| \le C_{|B_+|} w(B_+)\lambda$.
+  \item \emph{Unrestricted centered chain bound:} for a sufficiently large chain length $j = j(A_*)$ and $l \in \{j, j-1\}$, the unrestricted centered alternating-path sum satisfies $\bigl|\frac{N}{h^l}\sum_{\rm centered} D(B + \text{chain})\bigr| \le C_{|B|, j}\, w(B)\lambda$.
+\end{enumerate}
+Then for every fixed prescription size $M_0 \ge 1$, $|D(B)| = O_{M_0, A_*}(w(B)\lambda)$ uniformly over all prescriptions $B$ of size at most $M_0$.
+
+Parameters are fixed in the strict non-circular order
+\[
+  A_* \;\longrightarrow\; j = j(A_*) \;\longrightarrow\; t = t(A_*) \text{ iterations}
+  \;\longrightarrow\; M_{\max}(M_0, j, t) \;\longrightarrow\; \text{all-tests exponent } K.
+\]
+In particular, if $D(B) = \Exp[\psi \cdot \one_B]$ for a centered random variable $\psi$ on $\Omega(F, d)$ satisfying $|\psi| \le N^{A_*}$ deterministically, then conditions \textup{(i)}, \textup{(ii)} (with zero marginal error), and \textup{(iv)} hold automatically for $j$ chosen so that $N^{A_*+1}(Ch^{-1/10}\log N)^{j-1} \le N^{-2}$.
+\end{lemma}
+
+\begin{proof}
+Set $\eta := h^{-1/20}$, and suppose at the current iteration we have $|D(B)| \le C_{|B|} w(B)\delta$ for all prescriptions of size up to the current horizon, with initial $\delta = N^{A_*}$. Write $\xi := \eta\delta + \lambda$. Fix an open alternating chain at root $x$ with fixed distinct endpoints $u_0, u_l \ne x$, alternating $l \in \{j, j-1\}$ free steps with $l - 1$ links (each link $ab$ prescribing the block $xab$), with pairwise distinct interior vertices avoiding the bounded set of named points of $B \cup \{x, u_0, u_l\}$. We claim that
+\begin{equation}
+  \frac{N}{h^l}\sum_{\text{open chains}} D(B + \text{chain}) \;=\; D(B) + O(w(B)\xi).
+  \label{eq:chain-contract}
+\end{equation}
+To prove~\eqref{eq:chain-contract}, expand the product of $l$ free-step weights $A_{ab}/h$ into the centered product $\prod (A_{ab}/h - 1/N)$ plus the alternating sum over all nonempty subsets of dummy steps $1/N$ with sign $(-1)^{\#\mathrm{dummy}+1}$, retaining all $l - 1$ links. In every word with at least one dummy step, cut at one dummy factor (canceling the prefactor $N$) and eliminate interior vertices sequentially from the cut toward both endpoints: dummy sums give $1 + O(1/N)$, free sums give $(d_u - e_u)/h = 1 + O(1/h)$ plus marginal error $O(\lambda)$, and link sums invoke the block marginal with the extra free-pair term costing $O(\rho\delta)$ and marginal error $O(\lambda)$. Bounded exclusions of fresh labels cost $O(\delta/N)$, and forbidden pairs $xu \in F$ at a link retain an interior endpoint $u$ summed over a step of weight $1/N$, costing $O(k\delta/N)$. All remaining sums of weights are bounded, so each dummy word yields $D(B) + O(w(B)\xi)$ before its sign, and the signs sum to $1$.
+
+For the centered product, first allow repeated interior vertices (evaluating repeated indicators once while keeping dummy multiplicities, setting impossible words to zero). By hypothesis~(iv), this unrestricted centered sum is $O(w(B)\lambda)$ (and in the density case $D(B) = \Exp[\psi \one_B]$ with $|\psi| \le N^{A_*}$, each packing contributes $N$ times the endpoint entry of an alternating product of $l$ matrices $A/h - J/N$ and $l - 1$ link-matching matrices of operator norm at most $1$; by~\eqref{eq:norm-bound} with $K$ chosen large after $M_{\max}$, this is at most $N^{A_*+1}(Ch^{-1/10}\log N)^{j-1} \cdot O(w(B)) + O_K(N^{A_*+O(l)-K}) = O(w(B)N^{-2}) \le O(w(B)\lambda)$). For coincidences where at least one interior vertex repeats, expand real and dummy steps: a repeated interior forces the incident link to repeat (possibly reversed). With $r$ distinct links, $q$ dummy steps, and $t$ distinct real steps, set $d := l - 1 - r \ge 1$ and $z := l - q - t \in [0, d]$. Contracting links to vertices shows $t + q \ge r + 1$ by connectivity, and no real step can reuse a pair of $B$ since it touches an interior vertex. Counting $O(N^{2r})$ labellings, the coincidence error divided by $w(B)\delta$ is at most a constant times
+\[
+  N \cdot N^{2r} \cdot N^{-r} \cdot \rho^t \cdot N^{-q} \cdot h^{-(l - q)}
+  \;=\; N^{-(d - z)} h^{-z} \;\le\; h^{-d} \;\le\; h^{-1} \;\ll\; \eta,
+\]
+proving~\eqref{eq:chain-contract}. Two open chains with disjoint interiors contract successively because the normalized weight sum of one chain is at most $N h^{-l} N^{2l-2} \rho^l N^{-(l-1)} = 1$.
+
+Now construct the paired toggle bijection $B_+ \leftrightarrow B_-$ on $\Omega(F, d)$ (cf.~\cite{KurzTD2026}, \texttt{lem:paired}): at $x$ with $xa$ free, follow an open chain of length $j$ from $a$ to $u$ and a terminal block $xub$; replace every link block (including $xub$) by a block through $x$ on the preceding free step, freeing $xb$ and the old link pairs; simultaneously toggle at a fresh $y$ from $b$ to $a$ along a disjoint chain sharing only $a, b$. Both toggles preserve the free degree sequence $d$ and the forbidden graph $F$, and reversing both paths is the exact inverse. For the block comparison, fix $u = c$; in the reverse direction the first step is $bc$ followed by a link $cz$ at $x$.
+
+Suppressing the base $B$ and writing $w = w(B)$, fix admissible $xa$ and fresh $b$ with $xb \notin F$. Dividing the two-chain sum by $(h^j/N)^2$ and applying~(iii) and~\eqref{eq:chain-contract} yields
+\[
+  \sum_{y, u, v} D(xa, yb, xbu, yav) \;=\; \sum_{y, u, v} D(xb, ya, xau, ybv) + O(w\rho h\xi).
+\]
+Summing $u, v$ via the block marginal and $y$ via the free marginal (forbidden choices of $y$ lose $O(k/N)$, extra free terms lose $O(\rho)$, bounded exclusions lose $O(1/h)$), dividing by $h$, and averaging over fresh $b$ gives
+\begin{equation}
+  D(B + xa) \;=\; \rho D(B) + O(w\rho\xi).
+  \label{eq:free-red}
+\end{equation}
+Similarly, for an admissible block $xbc$ and fresh $a$ with $xa \notin F$, the shorter reverse chain introduces a factor $h^{-1}$:
+\[
+  \sum_{y, v} D(xa, yb, xbc, yav)
+  \;=\; h^{-1}\sum_{y, z, u, v} D(xb, bc, ya, xcz, xau, ybv) + O(w\rho^2\xi).
+\]
+Summing $u, v, z, y$ gives $h D(xa, xbc) = D(xb, bc) + O(w\rho^2\xi)$; summing over $a$ and applying the free marginal on the left and~\eqref{eq:free-red} twice on the right yields
+\begin{equation}
+  D(B + xbc) \;=\; N^{-1} D(B) + O(w\xi / N).
+  \label{eq:block-red}
+\end{equation}
+Induction on prescription size from $D(\emptyset) = 0$ improves the bound $\delta$ to $O(\eta\delta + \lambda)$. Each iteration at size $M$ queries sizes at most $M + 4j + 6$. Choosing a fixed iteration count $t = t(A_*)$ so that $\eta^t N^{A_*} \le N^{-2} \le \lambda$, then setting $M_{\max} = M_0 + t(4j + 6)$ and finally fixing $K$ large relative to $A_*$ and $M_{\max}$, proves $|D(B)| = O_{M_0, A_*}(w(B)\lambda)$.
+\end{proof}
+
+We now apply Lemma~\ref{lem:hom-contraction} to establish uniform packing moments. Fix a minimal pattern $H$, let $Y = Y_H$ in $\Omega(F, d)$, and set $Z := (Y - \Exp[Y])/N$ and $D_m(B) := \Exp[(Z^m - \Exp[Z^m])\one_B]$.
+
+\begin{proposition}[Uniform packing moments]
+\label{prop:packing-moments}
+Uniformly over all packing hosts $(F, d)$ in the regime of Section~4.1, for every bounded prescription $B$, every integer $r \ge 0$, and every integer $m \ge 1$,
+\begin{equation}
+  \Exp\!\bigl[|Z|^{2r}\one_B\bigr] \;=\; O_{r, |B|}\bigl(w(B)\bigr),
+  \qquad
+  |D_m(B)| \;=\; O_{m, |B|}\!\left(\frac{w(B)}{N}\right).
+  \label{eq:inductive-moments}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $m$, with base case $r = 0$ given by $\Prob(B) = O(w(B))$. First note the \emph{cost of a switch}: for any bounded prescription $B$, any marked block in $B$ belongs to a random number of copies of $H$ whose $q$-th moment, multiplied by $\one_B$ and averaged, is $O_{q, |B|}(w(B))$ for every fixed $q \ge 1$. Indeed, expanding in ordered copies, each additional copy sharing $s \ge 1$ blocks on $u$ points with the current bounded union contributes $O(N^{v-u}) \cdot N^{-b+s} = O(N^{2+s-u}) = O(1)$ since $u \ge s + 2$. Under any paired toggle bijection $B_+ \leftrightarrow B_-$ of bounded size, only boundedly many marked blocks change, so all fixed moments of $|Y_+ - Y_-|$ on $B_+$ are $O(w(B_+))$.
+
+Suppose the first bound of~\eqref{eq:inductive-moments} holds through $2r = m - 1$ for an odd integer $m \ge 1$. Using
+\[
+  |Z_+^m - Z_-^m| \;\le\; C_m\left(|Z_+|^{m-1}\frac{|Y_+ - Y_-|}{N} + \frac{|Y_+ - Y_-|^m}{N^m}\right),
+\]
+we bound the first term by expanding the lost copies of $Y_+$ (each copy enlarges $B_+$ by at most $b$ blocks and sums over weights totaling $O(w(B_+))$) and applying the induction hypothesis at $m - 1$ to each enlarged prescription; for gained copies we work on the minus side using $|Z_+|^{m-1} \le C_m(|Z_-|^{m-1} + |Y_+ - Y_-|^{m-1}/N^{m-1})$. Centering by $\Exp[Z^m]$ subtracts equal probabilities $\Prob(B_+) = \Prob(B_-)$, yielding $|D_m(B_+) - D_m(B_-)| = O(w(B_+)/N)$. Since $|Z^m - \Exp[Z^m]| \le N^{vm}$, Lemma~\ref{lem:hom-contraction} at $\lambda = 1/N$ gives $|D_m(B)| = O(w(B)/N)$.
+
+Next, for even $p = m + 1$, summing over all copies $B \cong H$ (whose weights sum to $O(N^2)$) gives the unconditional bound
+\[
+  \Exp[Z^p] \;=\; \frac{1}{N}\sum_{B \cong H} D_m(B) \;=\; O(1).
+\]
+To upgrade this to the conditional bound $\Exp[|Z|^p\one_B] = O(w(B))$, run a finite bootstrap: initially $\Exp[|Z|^p\one_B] \le C_{|B|} w(B) R$ holds with $R = N^{vp}$. Whenever this holds for some $R \ge 1$, the bound $|Z|^{p-1} \le 1 + |Z|^p$ in the switch estimate yields $|D_p(B_+) - D_p(B_-)| = O(w(B_+) R / N)$, so Lemma~\ref{lem:hom-contraction} at $\lambda = R/N$ yields $|D_p(B)| = O(w(B) R / N)$. Adding $\Exp[Z^p]\Prob(B) = O(w(B))$ improves $R$ to $O(1 + R/N)$. Iterating $vp$ times gives $R = O(1)$, and one further application gives $|D_p(B)| = O(w(B)/N)$, completing the induction.
+\end{proof}
+
+\subsection{Transfer through a random reserve}
+
+Because small total variation errors do not transfer polynomial moments, we transfer~\eqref{eq:inductive-moments} to $\STS(n)$ via a random reserve. Set $k := \lfloor n^{1/200} \rfloor$, $H_0 := 3k$, and $N := n - H_0$. Independent of $\calS \sim \mathrm{Unif}(\STS(n))$, choose a uniformly random ordered reserve $R$ of $H_0$ vertices. Call $R$ \emph{successful} if the third points of all $\binom{H_0}{2}$ internal pairs of $R$ are pairwise distinct and lie outside $R$. In every fixed $\calS \in \STS(n)$, an internal triple is fixed by two reserve points and two disjoint pairs sharing a third point are fixed by three reserve points; a union bound gives failure probability $O(H_0^4/n)$, and the same bound holds conditional on any single vertex belonging to $R$ (leaving one determined position to the end).
+
+Condition on a realized successful pattern (the ordered reserve $R$ and the third points of its internal pairs). Partition $R$ into three groups of size $k$. Each reserve vertex induces a matching on the outside points $[n] \setminus R$ omitting the mates of its internal pairs; for group $i \in \{1, 2, 3\}$, the union of its $k$ matchings is a simple graph $T_i$ with prescribed degree list $d^{(i)}$ equal to $k$ except on $O(k^2)$ points and everywhere $k + O(1)$. Conversely, any three pairwise edge-disjoint graphs $(T_1, T_2, T_3)$ with these degree lists, together with matching colorings compatible with the reserve and a triangle packing decomposing the remaining outside pairs, reconstruct a unique compatible $\calS$. Let $\calD$ be the uniform law on the uncolored data $(T_1, T_2, T_3, \text{packing})$, and let $f_i = f_i(T_i)$ be the number of valid matching colorings of $T_i$ divided by its mean over all simple graphs of degree list $d^{(i)}$. Then the exact law of the uncolored data has density $\prod_{i=1}^3 f_i / \Exp_{\calD}[\prod_{i=1}^3 f_i]$.
+
+For $\{i, j, l\} = \{1, 2, 3\}$, let $Q_l$ be the uniform law on edge-disjoint pairs $(T_i, T_j)$ from their degree classes, and let $g_l$ be the density of the $\calD$-marginal of $(T_i, T_j)$ relative to $Q_l$. By Step~2 of \texttt{sec09\_reserve.tex} (using \texttt{sec02\_inputs.tex} and \texttt{sec06\_palettes.tex} of~\cite{KurzTD2026}), uniformly over all realized successful patterns,
+\[
+  \Exp_{Q_l}[g_l^4] = 1 + o(1), \qquad
+  \Exp_{Q_l}[(f_i f_j)^2] = 1 + o(1), \qquad
+  \Exp_{\calD}[f_1 f_2 f_3] = 1 + o(1).
+\]
+Given $(T_i, T_j)$, the packing is uniform in $\Omega(T_i + T_j, d^{(l)})$, where $h + \bar\varphi = 3k + O(k^2/N)$. Let $Y'$ count copies of $H$ wholly outside $R$, and set $B_0 := \frac{n^2}{a_H}(1 - v_H H_0/n)$ and $V := |Y' - B_0|^p$ for fixed even $p \ge 2$. Since $N^2 - b_H N H_0 = n^2 - (b_H + 2)n H_0 + O(k^2) = n^2 - v_H n H_0 + O(k^2)$,~\eqref{eq:packing-mean} and Proposition~\ref{prop:packing-moments} give $\Exp_{\calD}[V \mid T_i, T_j] = O_p(n^p)$ uniformly over all $(T_i, T_j)$ of positive mass. By three-way H\"older,
+\[
+  \Exp_{\calD}\bigl[V f_1 f_2 f_3\bigr]
+  \;\le\; \prod_{l=1}^3 \Bigl(\Exp_{\calD}\bigl[V (f_i f_j)^{3/2}\bigr]\Bigr)^{1/3}
+  \;\le\; O_p(n^p)\prod_{l=1}^3 \Bigl[\bigl(\Exp_{Q_l}[g_l^4]\bigr)^{1/4}\bigl(\Exp_{Q_l}[(f_i f_j)^2]\bigr)^{3/4}\Bigr]^{1/3}
+  \;=\; O_p(n^p).
+\]
+Dividing by $\Exp_{\calD}[f_1 f_2 f_3] = 1 + o(1)$ yields $\Exp[V \mid \text{success}] = O_p(n^p)$.
+
+Finally, for any fixed $\calS \in \STS(n)$ and any copy of $H$ in $\calS$, the probability of meeting $R$ is $v_H H_0/n + O(H_0^2/n^2)$, while the joint probability of meeting $R$ and failing is $O(H_0^5/n^2)$ by the conditional failure bound. Hence
+\[
+  \Exp[Y' \mid \calS, \text{success}] \;=\; \left(1 - \frac{v_H H_0}{n} + O\!\left(\frac{H_0^5}{n^2}\right)\right) Y(\calS).
+\]
+Since $H_0^5 = O(n^{1/40}) = o(n)$, subtracting $B_0$ and dividing by the coefficient of $Y(\calS)$ bounds $|Y(\calS) - n^2/a_H| \le 2\bigl|\Exp[Y' - B_0 \mid \calS, \text{success}]\bigr| + O(H_0^5)$ without requiring any a priori upper bound on $Y(\calS)$. Applying Jensen's inequality and using $\Prob(\text{success} \mid \calS) \ge 1/2$ for all large $n$ returns to the uniform law on $\STS(n)$ and proves~\eqref{eq:even-moments}, completing Theorem~\ref{thm:clt}.
+
+% =============================================================================
+\section{Explicit Minimal Configurations: Pasch, Mitre, and \texorpdfstring{$6$}{6}-Cycle}
+\label{sec:configs}
+% =============================================================================
+
+We evaluate the invariants $c_H, E_H, L_H, Z_H$ for three canonical minimal configurations (all independently checked in Lean~4.37.0 via \texttt{pasch\_concrete\_invariants}, \texttt{mitre\_concrete\_invariants}, and \texttt{cycle6\_concrete\_invariants}, and exhaustively in \texttt{verify/configs.py}):
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Pasch ($P$):} Blocks $\{012, 034, 135, 245\}$ ($b=4, v=6$). Every point has block degree $2$ and corresponds uniquely to one of the $\binom{4}{2} = 6$ intersections of two blocks, so $\Aut(P) \cong S_4$ has order $a_P = 24$. The pair graph $\partial P$ is $K_6$ minus a perfect matching, having $t_3(\partial P) = 2^3 = 8$ triangles. Thus $\sum r^2 = 24$, $c_P = 24 - 8 - 15 = 1$, $E_P = 6$, $L_P = 4$, and $Z_P = 0$.
+  \item \emph{Mitre ($M$):} Blocks $\{014, 025, 036, 123, 456\}$ ($b=5, v=7$). Vertex $0$ is the unique degree-$3$ center; the six peripheral points have degree $2$ and induce a triangular prism ($9$ edges, $2$ triangles). Permuting the three spokes and optionally swapping the two base triangles gives $a_M = 12$. We have $t_3(\partial M) = 9 + 2 = 11$, $\sum r^2 = 9 + 6 \cdot 4 = 33$, $c_M = 33 - 11 - 21 = 1$, $E_M = 3 + 6 = 9$, $L_M = 6$, and $Z_M = 2$ (vertex $0$ is a common neighbor of all three vertices of $\{1,2,3\}$ and of $\{4,5,6\}$). Any four blocks cover all $7$ points since no vertex has degree $1$.
+  \item \emph{$6$-cycle ($C_6$):} Blocks $\{012, 723, 034, 745, 056, 761\}$ ($b=6, v=8$). Vertices $0$ and $7$ are the two poles of block degree $3$; vertices $1, \dots, 6$ form a $6$-cycle of block degree $2$. Automorphisms are the dihedral symmetries of the $6$-cycle preserving or swapping the alternating poles, giving $a_{C_6} = 12$. Every triangle in $\partial C_6$ uses one pole and a cycle edge ($12$ triangles total: the $6$ blocks and the $6$ triangles formed by a pole with the three opposite-parity cycle edges), so $t_3(\partial C_6) = 12$. Thus $\sum r^2 = 2\cdot 9 + 6\cdot 4 = 42$, $c_{C_6} = 42 - 12 - 28 = 2$, $E_{C_6} = 12$, $L_{C_6} = 6$, and $Z_{C_6} = 0$. Every proper subset of $s \in \{2,3,4,5\}$ blocks covers at least $s + 3$ points.
+\end{itemize}
+Once the sharp mean~\eqref{eq:mean-sharp} is established in Section~\ref{sec:linear}, dividing $\Exp[Y_H] = (n^2 + c_H n)/a_H + O(n^{1/100})$ by the copy multiplicity $(n)_{v_H}/a_H = (n^{v_H}/a_H)(1 - \binom{v_H}{2}/n + O(n^{-2}))$ yields the refined fixed-containment probability
+\[
+  \Prob(H_0 \subset \calS) \;=\; n^{-b_H}\!\left(1 + \frac{\sum r_H^2 - t_3(\partial H)}{n} + O(n^{-199/100})\right),
+\]
+giving the constants $16, 22, 30$ for $P, M, C_6$ in Corollary~\ref{cor:explicit}.
+
+% =============================================================================
+\section{Resolving the Linear Variance and Covariance Terms}
+\label{sec:linear}
+% =============================================================================
+
+\subsection{Sharper packing local law with quadratic correction \texorpdfstring{$\Psi^{++}$}{Psi++}}
+
+Work in the packing regime of Section~4.1, allowing bounded updates to $(F, d)$, and set $\varepsilon := k^2/N^2$. Lemma~\ref{lem:hom-contraction} already accommodates marginal errors $O(w(B)h\lambda)$ and $O(w(B)\lambda)$ for any $\lambda \ge N^{-2}$, provided the unrestricted centered chain sum is $O(w(B)\lambda)$. We supply a polynomial test for this condition: for a prescription $B = (T, E)$ with $\Gamma = \partial T \cup E$ and free degrees $e_i$, set
+\[
+  M_0(B) \;:=\; N^{-|T|}(Nh)^{-|E|}\prod_i (d_i)_{e_i}.
+\]
+Any array equal to $M_0(B)$ times a bounded-degree polynomial in the marked block and free-pair indicators (with polynomially bounded coefficients, degree and growth exponent independent of chain length $l$, and set to zero on conflicts) satisfies condition~(iv) of Lemma~\ref{lem:hom-contraction}. Indeed, in the coincidence expansion with $d$ repeated links, the absolute bound before the polynomial is $O(w(B)h^{-d})$, which beats any fixed power for $d \ge l/10$ once $j$ is large. When $d < l/10$, at least $s = l - 2 - 4d$ \emph{clean} steps lie between unrepeated links, having pairwise disjoint endpoints outside the base that appear in no other step. Any specified set of $u$ clean steps forbidden by $F$ loses $O((Ck/N)^u)$ in the labelling bound $N^{2r}$; for each remaining clean step, summing the real and dummy options in $M_0$ yields $\frac{1}{N}(d_i d_j / h^2 - 1) = O(1/(kN))$. A monomial of degree $c$ fixes at most $c$ clean choices, leaving a gain $O_l((C/k + Ck/N)^{s - c})$, which beats any fixed power upon increasing $j$. Pointwise $O(w(B)\lambda)$ remainders need no cancellation and are bounded directly by the absolute coincidence bound.
+
+To upgrade~\eqref{eq:packing-local} from error $O(1/N)$ to error $O(\varepsilon) = O(k^2/N^2)$, recall TD's local-law polynomial (\texttt{eq:Psi} of~\cite{KurzTD2026}): with $g_i = \deg_\Gamma(i)$, $s_i = \sigma_i - e_i$, $f = |E|$, $b = |T|$, $\beta = \sum_i \sigma_i^2/(Nh)$, and $\gamma = -1/4 - \beta/(2h)$,
+\begin{align*}
+  \Psi \;:=\; &\sum_i\!\left[\gamma(e_i^2 - 2\sigma_i e_i) + \tfrac{1}{2}\binom{g_i}{2} - \frac{g_i s_i}{2} + \frac{\varphi_i(g_i + e_i)}{2}\right]
+  - \frac{1}{h}\sum_{ij \in \Gamma} s_i s_j \\
+  &+ \frac{f}{2} + \frac{f^2 - f\beta^2}{h} + \left(\frac{3}{2} - h\right)b - \bar\varphi(f + b) - t_3(\Gamma \cup F) + t_3(F).
+\end{align*}
+Introduce the two-part correction
+\begin{equation}
+  \Psi^{++} \;:=\; \Psi + \sum_i e_i u_i - \frac{1}{h}\sum_{ij \in F} e_i e_j,
+  \qquad u_i \;:=\; \frac{1}{h}\sum_{j \in F_i} \sigma_j,
+  \label{eq:Psi-pp}
+\end{equation}
+where $F_i = N_F(i)$. Both added terms depend only on $(e, F)$, so $\Psi^{++}$ is invariant under paired toggles and coincides with $\Psi$ on block-only prescriptions ($e \equiv 0$).
+
+\begin{proposition}[$O(k^2/N^2)$ packing local law]
+\label{prop:sharp-local}
+Uniformly over all bounded prescriptions $B$ in the regime of Section~4.1,
+\begin{equation}
+  \Prob(B) \;=\; M_0(B)\!\left(1 + \frac{\Psi^{++}(B)}{N}\right) + O\!\left(w(B)\frac{k^2}{N^2}\right).
+  \label{eq:sharp-local}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:hom-contraction} at scale $\lambda = \varepsilon = k^2/N^2$ to $D(B) := \Prob(B) - M_0(B)(1 + \Psi^{++}(B)/N)$. Switch invariance holds because $M_0$ and $\Psi^{++}$ are preserved by paired toggles, and condition~(iv) follows from~\eqref{eq:norm-bound} and the polynomial test above.
+
+For the free marginal at vertex $i$, adding a free pair $ij$ multiplies $M_0$ by $(d_i - e_i)(d_j - e_j)/(Nh)$. Removing $i$, its $\Gamma$-neighbors, and its $F$-neighbors from $\sum_j (d_j - e_j)/(Nh)$ yields exact weight sum $(d_i - e_i)$ times
+\[
+  1 - \frac{1}{N}\!\left(1 + g_i + \varphi_i + \frac{s_i + 2f}{h}
+  + \frac{1}{h}\sum_{j \in \Gamma_i} s_j + \frac{1}{h}\sum_{j \in F_i} s_j\right).
+\]
+Meanwhile, differencing $\Psi$ at a fresh $j$ (where $s_j = \sigma_j$) and averaging with weights $(d_j - e_j)/(Nh)$ uses $\frac{1}{N}\sum_j \sigma_j = 0$, $\sum_j |\sigma_j| = O(k^2)$ (so mean $\varphi_j - \bar\varphi$ is $O(k^2/N)$), mean $s_j$ weighted by $(d_j - e_j)/(Nh)$ equal to $\beta + O(1/N)$, and mean $|(\Gamma \cup F)_i \cap F_j| = O(k^2/N)$, yielding $1 + g_i + \varphi_i + (s_i + 2f)/h + h^{-1}\sum_{l \in \Gamma_i} s_l + O(k^2/N)$. The remaining forbidden sum $h^{-1}\sum_{j \in F_i} s_j = u_i - h^{-1}\sum_{j \in F_i} e_j$ is supplied identically up to $O(k^2/N)$ by the increment of $\sum_r e_r u_r - h^{-1}\sum_{rs \in F} e_r e_s$ (since $\sum_j |u_j| = O(k^2)$). Products of the $O(k/N)$ deficit with $\Psi^{++}/N$ are $O(k^2/N^2)$, giving free marginal error $O(w(B)h\varepsilon)$.
+
+For the block marginal on an admissible pair $ij$, the extra terms of $\Psi^{++}$ have zero increment on a fresh block $ijl$. Averaging the increment of $\Psi$ over fresh allowed $l$ gives
+\[
+  2 + g_i + g_j + \varphi_i + \varphi_j - |(\Gamma \cup F)_i \cap (\Gamma \cup F)_j|
+  - h - s_i - s_j - \frac{s_i s_j}{h} + O\!\left(\frac{k^2}{N}\right).
+\]
+The first six terms count unavailable third points $l$, and the remaining $-h - s_i - s_j - s_i s_j/h = -(d_i - e_i)(d_j - e_j)/h$ produces precisely the subtracted free-pair term $M_0(B + ij)$ upon dividing by $N$, giving block marginal error $O(w(B)\varepsilon)$. Lemma~\ref{lem:hom-contraction} concludes~\eqref{eq:sharp-local}.
+\end{proof}
+
+\subsection{Prescribing one block and the conditional mean of untouched copies}
+
+Set $B_* := h + \bar\varphi$ and total leave degrees $D_i := d_i + \varphi_i$. For a fixed minimal pattern $H$ with invariants~\eqref{eq:ELZ-def} and $q, l, z, \mu$, let $c_F(ij) := |F_i \cap F_j|$ and $c_F(t) := |\bigcap_{i \in t} F_i|$. Let $R_H(t)$ denote the conditional expected number of copies of $H$ containing a specified compatible block $t$ in $\Omega(F, d)$.
+
+\begin{lemma}[Rooted copy expectation and refined packing mean]
+\label{lem:rooted-Rt}
+Uniformly over all compatible blocks $t$ in $\Omega(F, d)$,
+\begin{equation}
+  R_H(t) \;=\; \mu_H + \frac{\mu_H}{N}\!\left[C_H - q_H\sum_{i \in t} D_i
+  + l_H\sum_{ij \subset t} c_F(ij) - z_H c_F(t)\right] + O\!\left(\frac{k^2}{N^2}\right),
+  \label{eq:Rt}
+\end{equation}
+where $C_H := \sum r_i^2 - t_3(\partial H) - 2 - \bigl(\binom{v_H}{2} - 3\bigr) - (b_H - 1)B_* + 3q_H B_*$. Likewise, the unrooted mean satisfies
+\begin{equation}
+  \Exp[Y_H] \;=\; \frac{N^2 + (c_H - b_H B_*)N}{a_H} + O(k^2).
+  \label{eq:EY-sharp}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the root block and its orientation in $6b_H$ ways, inject the remaining $v_H - 3$ vertices, divide by $a_H$ and by $\Prob(t)$, and apply Proposition~\ref{prop:sharp-local} (since $e \equiv 0$, $\Psi^{++} = \Psi$). For a uniform oriented root block, $q_H = 2E_H/(3b_H)$ is the mean number of extra blocks incident to a root endpoint, $l_H = L_H/b_H$ is the mean number of non-root common neighbors of a root pair, and $z_H = Z_H/b_H$ is the mean number of vertices adjacent to all three root vertices. The falling factorial contributes $-(\binom{v_H}{2} - 3)/N$. In the ratio of~\eqref{eq:sharp-local}, intrinsic degree and triangle terms give $\sum r_i^2 - t_3(\partial H) - 2$ (using $\frac{1}{2}\binom{2r}{2} = r^2 - r/2$ and $\sum r = 3b_H$), the $-(h+\bar\varphi)b$ term gives $-(b_H - 1)B_*$, and the linear vertex terms $\sum_i r_i(\varphi_i - \sigma_i)$ average to $3(b_H - 1)\bar\varphi + q_H\sum_{i \in t}(\varphi_i - \bar\varphi - \sigma_i)$ (with $\sigma_i\sigma_j/h$ terms and mixed triangles averaging $O(k^2/N)$). By inclusion--exclusion over the forbidden neighborhoods of root vertices at each outside vertex, the fraction of placements lost to $F$, multiplied by $N$, is
+\[
+  3(b_H - 1)\bar\varphi + 2q_H\sum_{i \in t}(\varphi_i - \bar\varphi)
+  - l_H\sum_{ij \subset t} c_F(ij) + z_H c_F(t) + O\!\left(\frac{k^2}{N}\right).
+\]
+Subtracting this loss from the weight ratio cancels $3(b_H - 1)\bar\varphi$ and replaces $q_H(\varphi_i - \sigma_i) - 2q_H\varphi_i = -q_H(\varphi_i + \sigma_i) = -q_H(D_i - h)$, yielding~\eqref{eq:Rt} after collecting $3q_H(h + \bar\varphi) = 3q_H B_*$ into $C_H$. Performing the identical unrooted average gives~\eqref{eq:EY-sharp}. Note that bounded modifications to $(F, d)$ change $B_*$ by $O(1/N)$, so $C_H$ may be kept fixed across bounded perturbations.
+\end{proof}
+
+Now consider any bounded prescription $S = (T, E)$. Deleting the blocks of $T$ and declaring all edges of $\Gamma = \partial T \cup E$ forbidden produces a bijection onto the uniform residual packing $\Omega(F', d')$, where $F' = F + \Gamma$, $d' = d - e$, and $D'_i = D_i + 2r_i(T)$. Define the switch-invariant potential difference
+\begin{equation}
+  U_H(S) \;:=\; -\mu_H |T| + \frac{\mu_H}{N}\!\left[(-C_H - 3q_H + l_H)|T|
+  + \frac{q_H}{4}\sum_i\bigl((D'_i)^2 - D_i^2\bigr)
+  - l_H\bigl(t_3(F') - t_3(F)\bigr)\right].
+  \label{eq:potential-U}
+\end{equation}
+
+\begin{proposition}[Conditional excess of untouched copies]
+\label{prop:untouched}
+For every bounded prescription $S = (T, E)$, the conditional expected number of copies of $H$ using no block of $T$ equals $\Exp[Y_H] + U_H(S) + O(k^2/N^2)$.
+\end{proposition}
+
+\begin{proof}
+Let $K_H(S)$ be the conditional expected number of copies of $H$ touching at least one block of $T$, and set
+\[
+  D(S) \;:=\; \Exp\bigl[\one_S(Y_H - \Exp[Y_H])\bigr] - \Prob(S)\bigl(K_H(S) + U_H(S)\bigr).
+\]
+Then $D(\emptyset) = 0$. Deleting all marked blocks before and after a paired toggle yields the identical residual packing and identical $(F', d', |T|)$, so the toggle discrepancy of $D$ is identically zero.
+
+For the free marginal, adding a free pair $ij$ leaves untouched copies unchanged and shifts $U_H$ by $-\mu_H l_H c_{F'}(ij)/N$, whose weighted average over $j$ is $O(k^2/N^2)$ since $\sum_j c_{F'}(ij) = O(k^2)$. For the block marginal at $ij$, conditioning on $ij$ being free or in a block $t = ijx$ shows that the old untouched count equals the new untouched count plus the copies containing $t$ in the residual host. Using $(D'_r + 2)^2 - (D'_r)^2 = 4D'_r + 4$ (summing to $4\sum_{r \in t} D'_r + 12$) and $t_3(F' + t) - t_3(F') = 1 + \sum_{e' \subset t} c_{F'}(e')$, the increment of $U_H$ upon adding $t$ is
+\[
+  -\mu_H + \frac{\mu_H}{N}\!\left[-C_H + q_H\sum_{r \in t} D'_r - l_H\sum_{e' \subset t} c_{F'}(e')\right].
+\]
+Adding~\eqref{eq:Rt} in the residual host cancels every leading and $1/N$ term except $-\mu_H z_H c_{F'}(t)/N + O(k^2/N^2)$. Averaging over $x$ costs $O(k^2/N^2)$ because $\sum_x c_{F'}(ijx) = \sum_{p \in F'_i \cap F'_j} \deg_{F'}(p) = O(k^2)$, and the free option costs $O((k/N)^2)$.
+
+Finally, to verify condition~(iv) of Lemma~\ref{lem:hom-contraction}, partition the touching copies counted by $K_H(S)$ according to the exact subset $I \subseteq T$ of shared blocks:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=1pt]
+  \item $I = H$ (full overlap): deterministic number of copies of $H$ inside $T$.
+  \item $|I| = 1$ (single shared block $t \in T$): delete $T \setminus \{t\}$, forbid its pairs and $E$, and apply~\eqref{eq:Rt} in that residual host, summing over $t \in T$.
+  \item $2 \le |I| < b_H$ (proper multi-block overlap on $u$ points): by minimality $u \ge |I| + 3$, so only $u = |I| + 3$ matters at precision $O(k^2/N^2)$, contributing $1/(a_H N)$ per compatible injection whose unshared pairs between fixed labels avoid $F'$.
+\end{enumerate}
+Hence, up to $O(k^2/N^2)$, $K_H(S) + U_H(S)$ is a bounded polynomial of fixed degree (independent of chain length) in the marked block/pair indicators. Multiplying by~\eqref{eq:sharp-local} satisfies the polynomial test of Section~6.1, while $\Exp[\one_S(Y_H - \Exp[Y_H])]$ has polynomial density. Lemma~\ref{lem:hom-contraction} at $\lambda = k^2/N^2$ yields $D(S) = O(w(S)k^2/N^2)$, and dividing by $\Prob(S) \asymp w(S)$ completes the proof.
+\end{proof}
+
+\subsection{Variance, covariance, and universal symmetry in a packing}
+
+\begin{proposition}[Packing variance and covariance]
+\label{prop:packing-var-cov}
+For any minimal configurations $H$ and $J$, uniformly over all packing hosts $(F, d)$ in the regime of Section~4.1,
+\begin{align}
+  \Var(Y_H) &\;=\; \Exp[Y_H]\!\left(1 + \frac{\xi_H}{N} + O\!\left(\frac{k^2}{N^2}\right)\right),
+  \label{eq:pack-var} \\
+  \Cov(Y_H, Y_J) &\;=\; \Exp[Y_J]\!\left(\frac{\xi_{H,J}}{N} + O\!\left(\frac{k^2}{N^2}\right)\right) \qquad (H \not\cong J),
+  \label{eq:pack-cov}
+\end{align}
+where $\xi_H$ and $\xi_{H,J}$ are defined by~\eqref{eq:AHJ-def}--\eqref{eq:xi-def}. Moreover,~\eqref{eq:cov-symm} holds identically.
+\end{proposition}
+
+\begin{proof}
+Plant $S = (T, \emptyset)$ where $T$ is a copy of $J$ (taking $J = H$ for the variance), and average the conditional excess $K_H(T) + U_H(T)$ with weights $\Prob(T)/\Exp[Y_J]$. Since $\sum_{T \cong J} \Prob(T)\Exp[Y_H \mid T] = \Exp[Y_H Y_J]$, this equals $\Cov(Y_H, Y_J)/\Exp[Y_J]$.
+
+In $K_H(T) + U_H(T)$, the full-overlap term is $1$ if $H \cong J$ and $0$ if $H \not\cong J$ (by minimality). In the single-block sum over $t \in T$ (with $F_t := F + \partial(T \setminus \{t\})$), the leading $\mu_H$ and $C_H$ terms cancel identically against those of $U_H(T)$. At a vertex $i \in V(J)$ of repetition $r = r_J(i)$, the $r$ single-block hosts have leave degrees $D_i + 2(r - 1)$, summing to $r D_i + 2r(r - 1)$, whereas the potential contributes $\frac{1}{4}\bigl((D_i + 2r)^2 - D_i^2\bigr) = r D_i + r^2$; combining with $-3q_H b_J$ from $U_H$ and $\sum_i r_J(i) = 3b_J$ yields
+\[
+  q_H \sum_i \bigl(r^2 - r D_i - 2r(r-1) + r D_i\bigr) - 3q_H b_J
+  \;=\; -q_H\sum_i r(r-1) \;=\; -2q_H E_J.
+\]
+For the common-neighbor terms on edges, every non-block triangle in $\partial J$ (counted by $L_J$) has all three edges in $\partial J$, hence contributes $+3$ across the single-block sums and $-1$ from $-l_H(t_3(F') - t_3(F))$ in $U_H$, leaving $+2l_H L_J$; triangles with one edge in $\partial J$ and two in $F$ cancel between the single-block sum and $U_H$; triangles with two edges in $\partial J$ and one in $F$ average $O(k/N)$ by the local law. For the triple-common term, every internal common neighbor of a block $t \in T$ contributes $-z_H Z_J$, while external common neighbors using $F$-edges average $O(k/N + k^3/N^2)$. Finally, item~(3) contributes $A_{H,J}/N + O(k/N^2)$ (extra forbidden hits average $O(k/N)$). Multiplying by $\mu_H$ and summing gives~\eqref{eq:pack-var}--\eqref{eq:pack-cov}.
+
+For the universal symmetry~\eqref{eq:cov-symm} (cf.\ Remark~\ref{rem:symm-not-test}), substitute $\mu_H = 6b_H/a_H$, $q_H = 2E_H/(3b_H)$, $l_H = L_H/b_H$, and $z_H = Z_H/b_H$:
+\[
+  \frac{\xi_{H,J}}{a_J} \;=\; \frac{A_{H,J}}{a_J}
+  + \frac{-8 E_H E_J + 12 L_H L_J - 6 Z_H Z_J}{a_H a_J},
+\]
+and $a_H A_{H,J} = N_{H,J} = a_J A_{J,H}$ because both count the exact same pairs of compatible copies of $H$ and $J$ sharing a minimal proper subset of $s \ge 2$ blocks on $s + 3$ points (Lean: \texttt{PatternParams.covCoeff\_expanded} and \texttt{PatternParams.covCoeff\_symm}).
+\end{proof}
+
+\subsection{Quantitative palette variance rate, \texorpdfstring{$1{,}200$}{1200}-group transfer, and polynomial extrapolation}
+
+Transferring an order-$n$ variance correction from packings to $\STS(n)$ faces two subtle obstructions: (i) an $o(1)$ coloring error multiplied by an $O(n^2)$ second moment would overwhelm the $O(n)$ signal, and (ii) deleting a reserve of size $s$ shifts the variance at order $n s$, exceeding order $n$. We resolve (i) with $g = 1{,}200$ color groups plus an explicit $O(1/k)$ palette variance rate, and (ii) with fixed-scale polynomial Lagrange interpolation to $s = 0$.
+
+Because Proposition~\texttt{prop:palette} of~\cite{KurzTD2026} states only $\Exp_\mu[(f_i - 1)^2] = o(1)$ without an explicit rate, and Proposition~\texttt{prop:tuples} displays only products of two densities, version~2.1 of~\cite{KurzTD2026} isolates the exact quantitative form extracted from the proof of \texttt{sec06\_palettes.tex} as Lemma~6.6 (\texttt{lem:palette-rate}, analytic extension outside Lean), which we record below with the full error-term audit.
+
+\begin{lemma}[Quantitative palette variance rate and $(g-1)$-fold invariant-function bound]
+\label{lem:palette-rate}
+In the reserve-coloring setup of \texttt{sec06\_palettes.tex} of~\cite{KurzTD2026} with $k \asymp N^{1/200}$ and any fixed number $g \ge 3$ of color groups satisfying conditions \textup{(P1)--(P2)} (supports omitting $O(k)$ points per color and at most two colors per point):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+  \item Under the uniform law $\mu$ on simple graphs of degree list $d^{(i)}$, the normalized matching-coloring density $f_i$ satisfies
+  \begin{equation}
+    \Exp_\mu\!\bigl[(f_i - 1)^2\bigr] \;=\; \frac{1 + o(1)}{6k} \;=\; O\!\left(\frac{1}{k}\right).
+    \label{eq:palette-rate}
+  \end{equation}
+  \item Under the uniform law $Q_j$ on edge-disjoint $(g-1)$-tuples $(T_i)_{i \ne j}$ from their degree classes, the invariant-function inequality inside the proof of \texttt{prop:tuples} (\texttt{sec06\_palettes.tex}) bounds the expectation of every nonnegative function invariant under independent relabelings fixing the $O(k^2)$ exceptional points by $(1 + o(1))$ times its independent product expectation. In particular,
+  \begin{equation}
+    \Exp_{Q_j}\!\left[\prod_{i \ne j} |f_i - 1|^2\right] \;=\; O_g\!\left(k^{-(g-1)}\right),
+    \qquad
+    \Exp_{Q_j}\!\left[\prod_{i \ne j} f_i^2\right] \;=\; 1 + o(1).
+    \label{eq:g-minus-1-tuples}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the proof of \texttt{prop:palette} in \texttt{sec06\_palettes.tex}~\cite{KurzTD2026}, $\Exp_\mu[f_i^2] = 1 + \Exp_\mu[(f_i - 1)^2]$ is expressed as $\exp(\text{main} + \text{errors})$ plus an exponentially small discarded region and atypical-cell tail (which remain exponentially small even relative to $\ee^{-k^2/4}$). Table~\ref{tab:palette-errors} lists every error term from \texttt{sec06\_palettes.tex} at $k \asymp N^{1/200}$, showing that every error is $o(1/k)$ with tightest margin $N^{-3/40}$ (Lean: \texttt{palette\_error\_exponents}). The surviving deterministic logarithm is
+\[
+  \frac{(k - 1)^2}{2}\log\!\left(\frac{k - 1}{k - 2}\right) - \frac{k}{2} + \frac{1}{4}
+  \;=\; \frac{1}{6k} + O\!\left(\frac{1}{k^2}\right),
+\]
+and exponentiating gives $\Exp_\mu[(f_i - 1)^2] = \frac{1 + o(1)}{6k}$. Part~(ii) applies the invariant-function decoupling inside \texttt{prop:tuples} to the nonnegative relabeling-invariant products $\prod_{i \ne j} |f_i - 1|^2$ and $\prod_{i \ne j} f_i^2$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Error term in \texttt{sec06\_palettes.tex} & Source step & Exponent of $(\text{error} \times k)$ at $k = N^{1/200}$ \\
+\midrule
+$k^3 N^{-2/5}$   & Replacing palettes in the ball about $J$ & $-19/50$ \\
+$N k^3 N^{-6/5}$ & Cubic remainder of \texttt{eq:local-perm} & $-9/50$ \\
+$k^3 N^{-1/5}$   & Gaussian truncation & $-9/50$ \\
+$k^3 / N$        & Stirling, $P_0$, $P_1$ & $-49/50$ \\
+$k^5 N^{-3/10}$  & Matching input \texttt{inp:matchings} in $P_1, P_2$ & $-27/100$ \\
+$k^4 N^{-1/10}$  & Cell-size estimate in $P_2$ & $\mathbf{-3/40}$ (tightest) \\
+\bottomrule
+\end{tabular}
+\caption{Quantitative audit of every error term in \texttt{sec06\_palettes.tex} confirming $\Exp_\mu[(f_i - 1)^2] = (1 + o(1))/(6k)$.}
+\label{tab:palette-errors}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second-order}]
+Fix $g := 1{,}200$ color groups of size $k$ with $k \asymp n^{1/200}$, and set $s := g k$ and $N := n - s$. Condition on any realized successful reserve pattern of size $s$. Under the uniform uncolored law $\calD$, conditioning on all groups $T_i$ ($i \ne j$) leaves the uniform packing law $\Omega(\sum_{i \ne j} T_i, d^{(j)})$, with $h + \bar\varphi = s + O(k^2/N)$. Define
+\[
+  m_s \;:=\; \frac{n^2 + (c_H - v_H s)n}{a_H}, \qquad V_s \;:=\; (Y' - m_s)^2,
+\]
+where $Y'$ counts copies of $H$ wholly outside the reserve. Since $N^2 + (c_H - b_H s)N = n^2 + (c_H - v_H s)n + O(k^2)$, Lemma~\ref{lem:rooted-Rt} and Proposition~\ref{prop:packing-var-cov} give uniformly over all conditioning tuples $(T_i)_{i \ne j}$:
+\begin{equation}
+  \Exp_{\calD}\bigl[Y' - m_s \mid (T_i)_{i \ne j}\bigr] = O(k^2), \qquad
+  \Exp_{\calD}\bigl[V_s \mid (T_i)_{i \ne j}\bigr] = m_s + \frac{\xi_H n}{a_H} + O(k^4).
+  \label{eq:uncolored-cond}
+\end{equation}
+
+Now re-introduce the coloring density $\prod_{i=1}^g f_i = \prod_{i=1}^g (1 + u_i)$, where $u_i := f_i - 1$. Expand $\prod_{i=1}^g (1 + u_i) = \sum_{I \subseteq [g]} \prod_{i \in I} u_i$. Let $g_j$ denote the density of the $\calD$-marginal of $(T_i)_{i \ne j}$ relative to $Q_j$; the switching moment lemma (\texttt{inp:moments} with \texttt{cor:switch-all} of~\cite{KurzTD2026}) gives $\Exp_{Q_j}[g_j^8] = 1 + o(1)$ for every fixed $g$.
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Full product ($I = [g]$):} By $g$-way H\"older followed by H\"older with exponents $(8, 8/7)$,
+  \begin{align*}
+    \Exp_{\calD}\!\left[\Bigl|\prod_{i=1}^g u_i\Bigr|^{3/2}\right]
+    &\;\le\; \prod_{j=1}^g \!\left(\Exp_{Q_j}\!\left[g_j \prod_{i \ne j} |u_i|^{\frac{3g}{2(g-1)}}\right]\right)^{1/g} \\
+    &\;\le\; \prod_{j=1}^g \!\left(\bigl(\Exp_{Q_j}[g_j^8]\bigr)^{1/8}
+    \Bigl(\Exp_{Q_j}\!\Bigl[\prod_{i \ne j} |u_i|^{\frac{12g}{7(g-1)}}\Bigr]\Bigr)^{7/8}\right)^{1/g}.
+  \end{align*}
+  Because $g = 1{,}200$ satisfies $\frac{12g}{7(g-1)} = \frac{14400}{8393} < 2$ (Lean: \texttt{color\_group\_holder\_and\_decay}), Lyapunov's inequality and Lemma~\ref{lem:palette-rate}(ii) bound the right-hand side by $O(k^{-3g/4})$, so $\|\prod_{i=1}^g u_i\|_{L^{3/2}(\calD)} = O(k^{-g/2})$. Meanwhile, Proposition~\ref{prop:packing-moments} (up to order $6$) and~\eqref{eq:EY-sharp} give $\|Y' - m_s\|_{L^3(\calD)} = O(n)$ and $\|V_s - m_s - \xi_H n/a_H\|_{L^3(\calD)} = O(n^2)$. By H\"older ($3, 3/2$), the full product contributes at most $O(n^2 k^{-g/2}) = O(n^2 \cdot n^{-3}) = O(n^{-1})$.
+  \item \emph{Proper subsets ($I \subsetneq [g]$):} Pick a missing index $j \notin I$, condition on $(T_i)_{i \ne j}$ using~\eqref{eq:uncolored-cond}, and note that $\Exp_{\calD}\bigl[\prod_{i \in I} |u_i|\bigr] = O(1)$ (and $o(1)$ for $I \ne \emptyset$) by H\"older against $g_j$ and Lemma~\ref{lem:palette-rate}(ii).
+\end{itemize}
+Summing over $I \subseteq [g]$ and dividing by $\Exp_{\calD}[\prod_{i=1}^g f_i] = 1 + o(1)$ transfers~\eqref{eq:uncolored-cond} uniformly across all realized successful patterns:
+\begin{equation}
+  \Exp\bigl[Y' \mid \text{success}\bigr] = m_s + O(k^2), \qquad
+  \Exp\bigl[V_s \mid \text{success}\bigr] = m_s + \frac{\xi_H n}{a_H} + O(k^4).
+  \label{eq:colored-succ}
+\end{equation}
+
+Next, remove the reserve via polynomial extrapolation in the reserve size $s$ (using unordered $s$-sets $R \subset [n]$). In a fixed $\calS \in \STS(n)$, call a $3$-subset of $R$ \emph{bad} if it is a block of $\calS$, and a $4$-subset of $R$ \emph{bad} if some partition of it into two pairs shares a common third point (counting each bad $4$-set once). Let $B_R$ count bad $3$- and $4$-subsets inside $R$. Then $R$ is successful if and only if $B_R = 0$, and uniformly in $\calS$,
+\[
+  \Exp_R\!\left[\binom{B_R}{2}\right] \;=\; O\!\left(\frac{s^8}{n^2}\right),
+\]
+because any two distinct bad subsets can be ordered so the second contains a fresh point determined up to at most $3$ choices given its other points, costing $O(1/n)$ for each set.
+
+For a fixed $s$-set $R$, $|Y - Y'| \le \sum_{x \in R} Y_x$, so~\eqref{eq:even-moments} and Section~3.2(2) (empty planting) give $\|Y' - m_s\|_{L^8(\calS)} = O(n(1 + s))$ and hence $\|V_s\|_{L^4(\calS)} = O(n^2(1 + s)^2)$. Because $1_{\rm succ} - 1 + B_R$ vanishes whenever $B_R \in \{0, 1\}$ and $|1_{\rm succ} - 1 + B_R| \le B_R = O(s^4)$, H\"older's inequality ($4, 4/3$) gives
+\begin{equation}
+  \Bigl|\Exp\bigl[(1_{\rm succ} - 1 + B_R) V_s\bigr]\Bigr|
+  \;\le\; O\!\left(s^4 \cdot n^2(1 + s)^2 \cdot \left(\frac{s^8}{n^2}\right)^{3/4}\right)
+  \;=\; O\!\left(s^{12} n^{1/2}\right)
+  \;=\; O\!\left(n^{14/25}\right),
+  \label{eq:holder-trunc}
+\end{equation}
+for $s = O(n^{1/200})$. Crucially, we must also account for the deterministic centering term $m_s + \xi_H n/a_H$ multiplied by $(1_{\rm succ} - 1 + B_R)$:
+\begin{equation}
+  \bigl|\Exp[1_{\rm succ} - 1 + B_R]\bigr|\left(m_s + \frac{|\xi_H| n}{a_H}\right)
+  \;\le\; O(s^4) \cdot O\!\left(\frac{s^8}{n^2}\right) \cdot O(n^2)
+  \;=\; O(s^{12}) \;=\; O\!\left(n^{3/50}\right).
+  \label{eq:M3-missing}
+\end{equation}
+Combining~\eqref{eq:colored-succ},~\eqref{eq:holder-trunc}, and~\eqref{eq:M3-missing} (and noting $\Prob(\text{success}) = 1 - O(s^4/n)$), we find that for $s = O(n^{1/200})$,
+\begin{align}
+  P_1(s) &:= \Exp\!\bigl[(1 - B_R)(Y' - m_s)\bigr] \;=\; O(k^2) + O(s^{11} n^{-1/2}) + O(s^{12} n^{-1}) \;=\; O(n^{1/100}), \label{eq:P1-node} \\
+  P_2(s) &:= \Exp\!\left[(1 - B_R)\!\left(V_s - m_s - \frac{\xi_H n}{a_H}\right)\right]
+  \;=\; O(k^4) + O(s^{12} n^{1/2}) + O(s^{12}) \;=\; O\!\left(n^{14/25}\right). \label{eq:P2-node}
+\end{align}
+(Notice the exponent hierarchy $1/50 < 3/50 < 14/25 < 1$, machine-checked in Lean as \texttt{explicit\_\allowbreak error\_\allowbreak exponents}.)
+
+For each fixed $n$, both $P_1(s)$ and $P_2(s)$ are exact polynomials in $s$ of degree at most $2v_H + 6$ on the integers $0 \le s \le n$: expanding $Y'$, $(Y')^2$, and $B_R$ into indicators of fixed configurations and bad subsets, the probability that a fixed $u$-set ($u \le 4$) lies inside $R$ and a disjoint $w$-set ($w \le 2v_H$) lies outside $R$ is $(s)_u(n - s)_w/(n)_{u+w}$, which is a polynomial in $s$ of degree $u + w \le 2v_H + 4$ (and $m_s$ is linear in $s$, giving total degree at most $2v_H + 6$). Evaluate $P_1$ and $P_2$ at the $2v_H + 7$ equally spaced nodes $s_j := g j \lfloor n^{1/200} \rfloor$ ($1 \le j \le 2v_H + 7$). Because the nodes share a common scale, the Lagrange interpolation weights $(-1)^{j+1}\binom{2v_H+7}{j}$ at $s = 0$ are constants independent of $n$. Since $B_R = 0$ and $Y' = Y$ at $s = 0$, interpolating~\eqref{eq:P1-node}--\eqref{eq:P2-node} yields
+\[
+  \Exp[Y_H] - m_H \;=\; P_1(0) \;=\; O\!\left(n^{1/100}\right), \qquad
+  \Exp[(Y_H - m_H)^2] - m_H - \frac{\xi_H n}{a_H} \;=\; P_2(0) \;=\; O\!\left(n^{14/25}\right).
+\]
+Since $(\Exp[Y_H] - m_H)^2 = O(n^{1/50}) = O(n^{14/25})$, this establishes~\eqref{eq:mean-sharp} and~\eqref{eq:var-sharp}.
+
+For the covariance~\eqref{eq:cov-sharp} of non-isomorphic minimal types $H$ and $J$, replace $V_s$ by $(Y'_H - m_{H,s})(Y'_J - m_{J,s})$ and subtract $(\xi_{H,J}/a_J)n$. In the conditioning step~\eqref{eq:uncolored-cond}, the product of the two $O(k^2)$ mean errors is $O(k^4)$ and Proposition~\ref{prop:packing-var-cov} supplies the linear term $(\xi_{H,J}/a_J)n + O(k^4)$. Cauchy--Schwarz supplies the $L^3(\calD)$ and $L^4(\calS)$ norms, the truncation term corresponding to~\eqref{eq:M3-missing} is $\bigl|\Exp[1_{\rm succ} - 1 + B_R]\bigr|\cdot (|\xi_{H,J}|/a_J)n = O(s^{12}/n) = o(1)$, the polynomial degree is at most $2\max(v_H, v_J) + 6$, and fixed-scale Lagrange interpolation at $s = 0$ yields $\Cov(Y_H, Y_J) = (\xi_{H,J}/a_J)n + O(n^{14/25})$.
+\end{proof}
+
+\subsection{Exact evaluation for Pasch, mitre, and \texorpdfstring{$6$}{6}-cycle}
+
+Exhaustive evaluation of~\eqref{eq:AHJ-def}--\eqref{eq:xi-def} across all nine ordered pairs $(H, J) \in \{P, M, C_6\}^2$ (\texttt{verify/\allowbreak variance.py} and the Lean theorems \texttt{pasch\_\allowbreak invariants}, \texttt{mitre\_\allowbreak invariants}, \texttt{cycle6\_\allowbreak invariants}, and \texttt{mixed\_\allowbreak covariance\_\allowbreak coefficients}) produces Table~\ref{tab:constants}, completing the proof of Corollary~\ref{cor:explicit}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrrrrllrr@{}}
+\toprule
+Pattern $H$ & $b$ & $v$ & $a$ & $E, L, Z$ & $q, l, z$ & $\mu$ & $c$ & $A_{H,H}$ by overlap $s$ & $\xi_H$ & Mean & Variance \\
+\midrule
+Pasch ($P$)   & $4$ & $6$ & $24$ & $6, 4, 0$  & $1, 1, 0$         & $1$   & $1$ & $s=2\!: 6$          & $2$ & $(n^2+n)/24$  & $(n^2+3n)/24$ \\
+Mitre ($M$)   & $5$ & $7$ & $12$ & $9, 6, 2$  & $6/5, 6/5, 2/5$   & $5/2$ & $1$ & $s=2\!: 9,\; s=3\!: 12$ & $1$ & $(n^2+n)/12$  & $(n^2+2n)/12$ \\
+$6$-cycle ($C_6$) & $6$ & $8$ & $12$ & $12, 6, 0$ & $4/3, 1, 0$       & $3$   & $2$ & $s=2\!: 54,\; s=4\!: 6$ & $0$ & $(n^2+2n)/12$ & $(n^2+2n)/12$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact structural invariants, overlap decompositions, means, and variances for Pasch, mitre, and $6$-cycle. Off-diagonal overlap counts: $A_{P,M} = 3$ ($s=2$), $A_{M,P} = 6$ ($s=2$) giving $\Cov(P,M)/n \to -1/4$; $A_{P,C_6} = 12$ ($s=2$), $A_{C_6,P} = 24$ ($s=2$) giving $\Cov(P,C_6)/n \to 0$; $A_{M,C_6} = A_{C_6,M} = 24 + 6 + 6 = 36$ ($s=2,3,4$) giving $\Cov(M,C_6)/n \to 0$.}
+\label{tab:constants}
+\end{table}
+
+\begin{remark}[Symmetry vs.\ genuine out-of-sample testing]
+\label{rem:symm-not-test}
+Because~\eqref{eq:cov-symm} proves algebraically that $\xi_{H,J}/a_J = \xi_{J,H}/a_H$ for arbitrary minimal types, verifying $-3/12 = -6/24 = -1/4$ between $(P, M)$ and $(M, P)$ checks the enumeration code rather than providing an independent test of the theorem. By contrast, evaluating the general formula on the third minimal pattern $C_6$ (predicting mean $(n^2+2n)/12$, variance $(n^2+2n)/12$, and zero linear covariance with both $P$ and $M$ via nontrivial cancellations $60 - 60 = 0$, $12 - 12 = 0$, and $36 - 36 = 0$) provides a genuine out-of-sample empirical test, carried out in Section~\ref{sec:mcmc-c6}.
+\end{remark}
+
+% =============================================================================
+\section{Finite-Order Census Calibration, Large-Scale Switching Experiments, and Verification}
+\label{sec:data}
+% =============================================================================
+
+\subsection{Exact small-order labelled census (\texorpdfstring{$n \le 19$}{n <= 19})}
+
+To anchor the asymptotic formulas against exact finite-order reality, Table~\ref{tab:census} records the exact labelled Pasch means $\Exp[P(\calS)]$ for all orders $n \le 19$ where complete classifications exist. For an isomorphism class with automorphism order $a$ and Pasch count $P$, its labelled multiplicity is $n!/a$, yielding exact rational means $\bigl(\sum P/a\bigr)/\bigl(\sum 1/a\bigr)$. Orders $n = 7, 9, 13$ are verified directly in \texttt{verify/census\_and\_mcmc\_check.py} from the explicit isomorphism classes (unique Fano plane at $n = 7$; unique affine plane $\mathrm{AG}(2,3)$ at $n = 9$; the cyclic class with $|\Aut| = 39, P = 13$ and non-cyclic class with $|\Aut| = 6, P = 8$ at $n = 13$). The exact rational $25935/2234$ at $n = 15$ ($80$ classes) follows from White--Cole--Cummings~\cite{WhiteColeCummings1919} (see Colbourn--Rosa~\cite{ColbournRosa1999} and Kr\v{c}adinac~\cite{Krcadinac}), and $378639151011/23693737888$ at $n = 19$ ($11{,}084{,}874{,}829$ classes) follows from the joint automorphism-order and Pasch-count census of Kaski~\cite[\S6.3, Tables~5--11]{Kaski2003} (classification in Kaski--\"Osterg\aa rd~\cite{KaskiOstergard2004}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+$n$ & Census source & Exact $\Exp[P]$ & Decimal & $(n^2+n)/24$ & Excess $\Exp[P] - m_P$ \\
+\midrule
+$7$  & Unique Fano plane & $7$ & $7.000000$ & $2.333333$ & $+4.666667$ \\
+$9$  & Unique $\mathrm{AG}(2,3)$ & $0$ & $0.000000$ & $3.750000$ & $-3.750000$ \\
+$13$ & $2$ classes~\cite{Krcadinac} & $26/3$ & $8.666667$ & $7.583333$ & $+1.083333$ \\
+$15$ & $80$ classes~\cite{WhiteColeCummings1919,ColbournRosa1999,Krcadinac} & $25935/2234$ & $11.609221$ & $10.000000$ & $+1.609221$ \\
+$19$ & $11.08 \times 10^9$ classes~\cite{Kaski2003,KaskiOstergard2004} & $378639151011/23693737888$ & $15.980558$ & $15.833333$ & $+0.147225$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact labelled Pasch means for $n \le 19$ compared with the two-term asymptotic prediction $m_P = (n^2+n)/24$.}
+\label{tab:census}
+\end{table}
+
+\subsection{Primary \texorpdfstring{$1.036$}{1.036}-billion-visit switching experiment (\texorpdfstring{$n \in \{19, 31, 43, 61\}$}{n in {19, 31, 43, 61}})}
+
+To explore finite-order behavior at $n \in \{19, 31, 43, 61\}$, we ran a multi-threaded C++17 implementation (\texttt{verify/switch.cpp}) of the proper/improper triple-switching Markov chain (Jacobson--Matthews/Cameron type~\cite{CameronNotes}) on a $60$-core ($120$-thread) AMD EPYC 9655 node. Each chain starts from a cyclic difference-family $\STS(n)$ built by backtracking, burns in for $100{,}000$ proposals, and retains a fixed number of proper visits thinned at every $4$th, $6$th, $8$th, or $11$th proper visit respectively. From a proper state, a uniform ordered non-block $xyz$ is chosen; from an improper state with negative triple $xyz$, one of the two companions is chosen independently on each of $yz, xz, xy$ ($8$ choices), rejecting repeated thirds or duplicate insertions. Weighting proper states by $\binom{n}{3} - n(n-1)/6$ and improper states by $8$ balances inverse transitions with multiplicity, so the trace on proper visits has uniform stationary law (though no mixing-time or irreducibility certificate is proved). All Pasch and mitre counters passed an independent reflection-based recount (\texttt{verify/\allowbreak validate.cpp}) on $400$ visited proper states under \texttt{-fsanitize=\allowbreak undefined}.
+
+Across $1{,}200$ independent SplitMix64-seeded chains per order, we collected $1{,}036{,}560{,}000$ retained proper visits ($522.8$~billion proposals total). Cluster standard errors treat the $1{,}200$ independent chains as clusters, accounting for within-chain autocorrelation (though not common finite-start bias). Table~\ref{tab:mcmc-primary} reports the pooled results.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & Retained visits & $\bar{P} \pm \mathrm{SE}$ & $\widehat{\Var}(P) \pm \mathrm{SE}$ & $\bar{M} \pm \mathrm{SE}$ & $\widehat{\Var}(M) \pm \mathrm{SE}$ & $\widehat{\Cov}(P,M)$ \\
+\midrule
+$19$ & $23{,}760{,}000$  & $15.98114 \pm .00095$ & $18.68070 \pm .00583$ & $32.62874 \pm .00120$ & $32.46300 \pm .00980$ & $-5.138$ \\
+$31$ & $79{,}200{,}000$  & $41.53637 \pm .00078$ & $45.38483 \pm .00736$ & $83.43759 \pm .00109$ & $86.86897 \pm .01384$ & $-9.883$ \\
+$43$ & $211{,}200{,}000$ & $79.04062 \pm .00068$ & $83.76587 \pm .00821$ & $158.40885 \pm .00091$ & $162.95777 \pm .01562$ & $-12.772$ \\
+$61$ & $722{,}400{,}000$ & $157.79163 \pm .00049$ & $163.92053 \pm .00865$ & $315.88660 \pm .00071$ & $321.99739 \pm .01698$ & $-17.190$ \\
+\bottomrule
+\end{tabular}
+\caption{Primary $1.036$-billion-visit switching summary ($1{,}200$ chains per order, \texttt{verify/\allowbreak switch.cpp}). At $n = 19$, $\bar{P}$ sits $0.61\,\mathrm{SE}$ from the exact labelled census mean $15.980558$.}
+\label{tab:mcmc-primary}
+\end{table}
+
+Two observations stand out clearly. First, at $n = 19$ the chain agrees with the exact $11$-billion-class census mean $15.980558$ to within $0.61\,\mathrm{SE}$. Second, at every tested order the raw two-term asymptotic means $m_P = (n^2+n)/24$ and $m_M = (n^2+n)/12$ differ from the simulated means by an appreciable $O(1)$ constant term ($\bar{P} - m_P \approx +0.208$ and $\bar{M} - m_M \approx +0.720$ at $n = 61$, exceeding $400\,\mathrm{SE}$ and $1000\,\mathrm{SE}$ respectively), as already visible in the exact $n = 19$ census ($+0.147$). Fitting the normalized linear coefficients $(a\bar{Y} - n^2)/n$, $(a\widehat{\Var} - n^2)/n$, and $\widehat{\Cov}/n$ quadratically in $1/n$ across $n \in \{31, 43, 61\}$ yields extrapolated limits $0.994$ (pred.\ $1$), $1.000$ (pred.\ $1$), $2.987$ (pred.\ $3$), $1.962$ (pred.\ $2$), and $-0.250$ (pred.\ $-0.25$) for mean~$P$, mean~$M$, var~$P$, var~$M$, and cov~$PM$.
+
+\subsection{Independent \texorpdfstring{$132$}{132}-million-visit out-of-sample \texorpdfstring{$6$}{6}-cycle experiment (\texorpdfstring{$n \in \{21, \dots, 93\}$}{n in {21, ..., 93}})}
+\label{sec:mcmc-c6}
+
+To provide a completely independent out-of-sample test of Theorem~\ref{thm:second-order} (Remark~\ref{rem:symm-not-test}), a separate Bose-initialized C++ switching sampler (\texttt{verify/mc\_c6.cpp}) was run across six disjoint orders $n \in \{21, 27, 33, 45, 63, 93\}$ ($118$ chains per order, $131{,}802{,}571$ retained proper visits total), simultaneously tracking Pasch ($P$), mitre ($M$), and the out-of-sample $6$-cycle ($C_6$) counts via cycle-graph and reflection counters. Table~\ref{tab:mcmc-c6} displays the normalized linear coefficients $(a_H \bar{Y}_H - n^2)/n$, $(a_H \widehat{\Var}(Y_H) - n^2)/n$, and $\widehat{\Cov}(Y_H, Y_J)/n$ with leave-one-chain-out jackknife SEs, together with weighted quadratic-in-$1/n$ extrapolations on $n \ge 27$ ($2$ degrees of freedom).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$n$ & Retained & mean $P$ & mean $M$ & mean $C_6$ & var $P$ & var $M$ & var $C_6$ & cov $PM$ & cov $PC_6$ & cov $MC_6$ \\
+\midrule
+$21$ & $38.07\mathrm{M}$ & $1.214$ & $1.472$ & $2.970$ & $4.776$ & $2.891$ & $3.893$ & $-.343$ & $.049$ & $-.142$ \\
+$27$ & $33.78\mathrm{M}$ & $1.180$ & $1.350$ & $2.699$ & $4.386$ & $2.666$ & $3.276$ & $-.330$ & $.021$ & $-.056$ \\
+$33$ & $24.23\mathrm{M}$ & $1.148$ & $1.278$ & $2.548$ & $4.051$ & $2.601$ & $2.945$ & $-.314$ & $.014$ & $-.035$ \\
+$45$ & $18.54\mathrm{M}$ & $1.110$ & $1.197$ & $2.381$ & $3.699$ & $2.434$ & $2.606$ & $-.294$ & $.007$ & $-.021$ \\
+$63$ & $11.95\mathrm{M}$ & $1.078$ & $1.137$ & $2.260$ & $3.475$ & $2.279$ & $2.422$ & $-.283$ & $.005$ & $-.013$ \\
+$93$ & $5.23\mathrm{M}$  & $1.054$ & $1.090$ & $2.171$ & $3.339$ & $2.267$ & $2.237$ & $-.265$ & $.005$ & $-.011$ \\
+\midrule
+\multicolumn{2}{@{}l}{Jackknife SE at $93$} & $.002$ & $.002$ & $.001$ & $.061$ & $.064$ & $.054$ & $.003$ & $.003$ & $.003$ \\
+\multicolumn{2}{@{}l}{\textbf{Fit ($n \ge 27$, $n \to \infty$)}} & $.999(5)$ & $.999(4)$ & $2.002(3)$ & $3.09(10)$ & $1.78(10)$ & $2.07(10)$ & $-.248(4)$ & $.005(4)$ & $-.021(5)$ \\
+\multicolumn{2}{@{}l}{\textbf{Predicted (Thm.~\ref{thm:second-order})}} & $\mathbf{1}$ & $\mathbf{1}$ & $\mathbf{2}$ & $\mathbf{3}$ & $\mathbf{2}$ & $\mathbf{2}$ & $\mathbf{-.25}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}
+\caption{Independent $131.8$-million-visit Bose-start out-of-sample $6$-cycle MCMC test ($118$ chains/order, \texttt{verify/mc\_c6.cpp}). Entries are normalized linear coefficients $(a\bar{Y}-n^2)/n$, $(a\widehat{\Var}-n^2)/n$, and $\widehat{\Cov}/n$.}
+\label{tab:mcmc-c6}
+\end{table}
+
+All three means, var~$P$, var~$C_6$, and cov~$PC_6$ extrapolate within one statistical SE of the predicted limits ($1, 1, 2, 3, 2, 0$). Three entries show mild finite-$n$ extrapolation tension when using statistical SEs alone: var~$M$ extrapolates $2.2\,\mathrm{SE}$ low ($\chi^2 = 5.5$, moving to $2.11$ if $n = 21$ is included), cov~$PM$ hits the exact limit $-0.248(4)$ with $\chi^2 = 8.4$, and cov~$MC_6$ extrapolates to $-0.021(5)$ while its raw values shrink monotonically from $-0.142$ ($n=21$) to $-0.011$ ($n=93$). Because the quoted SEs omit higher-order $O(n^{-3})$ extrapolation bias and neither sampler carries a mixing certificate, these runs serve strictly as empirical diagnostics rather than proofs; the proofs in Sections~\ref{sec:inputs}--\ref{sec:linear} do not rely on any simulation.
+
+\subsection{Lean~4.37.0 companion module and deterministic Python verification}
+
+The repository bundles a standalone Lean~4.37.0 companion package (\texttt{lean/}, $3$ built \texttt{module}-headed files: \texttt{STSLimitLaws.lean}, \texttt{STSLimitLaws/ParallelClassesAndLedger.lean}, and \texttt{Audit.lean}) that builds with zero warnings under \texttt{lake build --wfail}, passes independent kernel replay via \texttt{leanchecker -v}, contains zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and depends strictly on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} across all $23$ audited theorems. In parallel, \texttt{verify\_all.sh --python-only} executes five deterministic Python verifiers (\texttt{parallel.py}, \texttt{verify\_\allowbreak growing\_k\_\allowbreak parallel\_\allowbreak classes.py}, \texttt{configs.py}, \texttt{variance.py}, \texttt{census\_\allowbreak and\_\allowbreak mcmc\_\allowbreak check.py}) under \texttt{python3 -B -W error} with zero external dependencies. Table~\ref{tab:scope} records the exact verification boundary.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{8.4cm}@{}}
+\toprule
+Layer & Scope & Verified content \\
+\midrule
+Lean~4.37.0 (\texttt{STSLimitLaws}) & $23$ theorems & Exact four-term cancellation ledger ($+18-6-18+6=0$), parallel-class exponent $4/3 - 4j/n - 3j^2/n^2$, ratio bound $7s^2-9s+2 \ge 0$, limiting product $\ee^{4/3}\ee^{-2}\ee^{2/3}=1$, exact $D_0,\dots,D_4$, concrete finite invariants of $P, M, C_6$, all means/variances/covariances for $\{P, M, C_6\}$, universal covariance symmetry~\eqref{eq:cov-symm}, $g=1200$ H\"older inequality, $O(n^{14/25})$ and palette error exponents \\
+Python (\texttt{verify/*.py}) & $5$ scripts & Exact $65$-digit surrogate sums~\eqref{eq:parallel-second} ($n=63\dots 1923$) and $D_0\dots D_{14}$; exact two-triple switching, log-avoidance gadgets, $\mathrm{AG}(5,3)$ regularization, Kahn entropy integral, and intermediate moment bounds for growing-$k$ parallel classes; exhaustive automorphism and minimality checks for $P, M, C_6$; exact $A_{H,J}$ overlap enumeration for all $9$ pairs of $\{P, M, C_6\}$; exact $n \le 19$ census checks \\
+Paper-only & Thms.~\ref{thm:parallel}--\ref{thm:second-order}, Prop.~\ref{prop:partition-avoid} & Conditional on~\cite{KurzTD2026} (Prop.~\ref{prop:partition-avoid} unconditional): asymptotic parallel-class $L^2$ law, growing-$k$ packing and growing-dimensional total-variation overlap law (with unconditional two-triple switching), sequential placement CLT, homogeneous signed contraction (Lemma~\ref{lem:hom-contraction}), uniform packing moments, $\Psi^{++}$ packing local law, quantitative palette rate (Lemma~\ref{lem:palette-rate}), $1{,}200$-group coloring transfer, and polynomial reserve extrapolation \\
+\bottomrule
+\end{tabular}
+\caption{Exact boundary between Lean~4.37.0 machine-checked core, deterministic Python checks, and paper-proved theorems.}
+\label{tab:scope}
+\end{table}
+
+\clearpage
+\noindent\textbf{Provenance, conditional status, and AI-assistance disclosure.}
+James Kurz conceived the research program, set the mathematical targets and verification standards, and directed the multi-model proof, auditing, and formalization workflow. AI systems across Anthropic, OpenAI, Google, and xAI assisted with proof exploration, adversarial refereeing, exposition, C++/Python verification scripts, and the Lean~4.37.0 companion module. This manuscript has \emph{not} yet undergone external human peer review. Furthermore, Theorems~\ref{thm:parallel}--\ref{thm:second-order} and Corollary~\ref{cor:explicit} are explicitly conditional on our companion $\TD(K_n \setminus F)$ enumeration theorem (\texttt{triangle-decompositions-nearly-complete-graphs} v2.1: version~2.0 enumeration formula Lean-formalized, version~2.1 Lemmas~4.10 and~6.6 paper-only; not yet externally human-refereed) and its supporting $\STS$ asymptotics input; Proposition~\ref{prop:partition-avoid} is unconditional. Corrections and comments are welcome at \texttt{james.kurz@gmail.com}.
+
+\FloatBarrier
+
+\begingroup
+\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{BaoChenFan2026}
+Q.~Bao, Y.~Chen, and L.~Fan,
+\emph{Resolvability of random Steiner triple systems},
+preprint, December 2026, \texttt{arXiv:2612.30939}.
+
+\bibitem{CameronNotes}
+P.~J.~Cameron,
+\emph{Random designs},
+notes for the Combinatorics Study Group, Queen Mary University of London, \url{https://webspace.maths.qmul.ac.uk/p.j.cameron/csgnotes/random.pdf}.
+
+\bibitem{ColbournRosa1999}
+C.~J.~Colbourn and A.~Rosa,
+\emph{Triple Systems},
+Oxford Mathematical Monographs, Oxford University Press, New York, 1999.
+
+\bibitem{FerberKwan2020}
+A.~Ferber and M.~Kwan,
+\emph{Almost all Steiner triple systems are almost resolvable},
+Forum Math.\ Sigma \textbf{8} (2020), Paper No.~e39, 15~pp., \texttt{arXiv:1907.06744}.
+
+\bibitem{Kaski2003}
+P.~Kaski,
+\emph{A census of Steiner triple systems and some related combinatorial objects},
+Research Report HUT-TCS-A78, Helsinki University of Technology, 2003.
+
+\bibitem{KaskiOstergard2004}
+P.~Kaski and P.~R.~J.~\"Osterg\aa rd,
+\emph{The Steiner triple systems of order $19$},
+Math.\ Comp.\ \textbf{73} (2004), no.~248, 2075--2092.
+
+\bibitem{Keevash2018}
+P.~Keevash,
+\emph{Counting designs},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{20} (2018), no.~4, 903--927, \texttt{arXiv:1504.02909}.
+
+\bibitem{Kirkman1847}
+T.~P.~Kirkman,
+\emph{On a problem in combinations},
+Cambridge and Dublin Math.\ J.\ \textbf{2} (1847), 191--204.
+
+\bibitem{KopfovaKwanMontgomeryPetrova2026}
+L.~Kopfov\'a, M.~Kwan, R.~Montgomery, and K.~Petrova,
+\emph{Asymptotic probabilities in random Latin squares},
+preprint, November 2026, \texttt{arXiv:2611.24564}.
+
+\bibitem{Krcadinac}
+V.~Kr\v{c}adinac,
+\emph{Steiner $2$-designs},
+online database, University of Zagreb, \url{https://web.math.pmf.unizg.hr/~krcko/results/steiner.html}.
+
+\bibitem{KurzSTSP2026}
+J.~Kurz,
+\emph{Asymptotic enumeration of Steiner triple systems},
+companion preprint and repository, December 2026, \url{https://github.com/jameskurz-personal/steiner-triple-systems-asymptotics}.
+
+\bibitem{KurzTD2026}
+J.~Kurz,
+\emph{The asymptotic number of triangle decompositions of nearly complete graphs},
+companion preprint and Lean~4 repository (version~2.1, December 2026), Zenodo DOI \texttt{10.5281/zenodo.25703383}, Hexagon \texttt{2612.09921}, \url{https://github.com/jameskurz-personal/triangle-decompositions-nearly-complete-graphs}.
+
+\bibitem{Kwan2020}
+M.~Kwan,
+\emph{Almost all Steiner triple systems have perfect matchings},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{121} (2020), no.~6, 1468--1495, \texttt{arXiv:1611.02246}.
+
+\bibitem{KwanPham2026}
+M.~Kwan and H.~T.~Pham,
+\emph{Nonlinear lower-tail large deviations at criticality},
+preprint, October 2026, \texttt{arXiv:2610.10233}.
+
+\bibitem{KwanSahSawhney2022}
+M.~Kwan, A.~Sah, and M.~Sawhney,
+\emph{Large deviations in random Latin squares},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{54} (2022), no.~4, 1420--1438, \texttt{arXiv:2106.11932}.
+
+\bibitem{KwanSahSawhneySimkin2024}
+M.~Kwan, A.~Sah, M.~Sawhney, and M.~Simkin,
+\emph{High-girth Steiner triple systems},
+Ann.\ of Math.\ (2) \textbf{200} (2024), no.~3, 1059--1156, \texttt{arXiv:2201.04554}.
+
+\bibitem{LinialLuria2013}
+N.~Linial and Z.~Luria,
+\emph{An upper bound on the number of Steiner triple systems},
+Random Structures Algorithms \textbf{43} (2013), no.~4, 399--406, \texttt{arXiv:1108.5042}.
+
+\bibitem{SimkinPasch}
+M.~Simkin,
+\emph{Methods for analyzing random designs},
+IIAS lecture notes, March 2018, \url{https://math.mit.edu/~msimkin/files/papers/pasch_in_sts.pdf}.
+
+\bibitem{WhiteColeCummings1919}
+H.~S.~White, F.~N.~Cole, and L.~D.~Cummings,
+\emph{Complete classification of the triad systems on fifteen elements},
+Mem.\ Nat.\ Acad.\ Sci.\ \textbf{14} (1919), Second Memoir, 1--89.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws for Random Steiner Triple Systems (Algebraic & Combinatorial Core)"
+  description: >-
+    Lean 4.37.0 companion module machine-checking the exact algebraic,
+    real-analytic, and finite-combinatorial core of the random Steiner triple
+    system limit-law paper: the four-term cross-term cancellation ledger
+    (+18 - 6 - 18 + 6 = 0), the exact parallel-class overlap exponent identity
+    (4/3 - 4j/n - 3j^2/n^2), the tail ratio inequality 7s^2 - 9s + 2 >= 0 and
+    limiting exponential product exp(4/3) * exp(-2) * exp(2/3) = 1, exact
+    repartition counts D_0..D_4, concrete finite-combinatorial verification of
+    the Pasch, mitre, and 6-cycle minimal configurations, exact mean/variance/
+    covariance invariants (including Var P = (n^2 + 3n)/24, Var M = (n^2 + 2n)/12,
+    Var C_6 = (n^2 + 2n)/12, Cov(P, M) = -n/4, and Cov(P, C_6) = Cov(M, C_6) = 0),
+    universal exact symmetry of the linear covariance formula, and the transfer
+    and explicit O(n^{14/25}) error-exponent inequalities. All 3 built files
+    carry Lean 4.37.0 `module` headers, compile under `lake build --wfail` with
+    zero warnings and zero `sorry`, pass `leanchecker -v` kernel replay, and
+    depend strictly on standard axioms [propext, Classical.choice, Quot.sound]
+    across all 23 audited declarations in Audit.lean. Scope note: the
+    asymptotic probabilistic limit theorems are proved on paper conditional on
+    the companion triangle-decomposition enumeration theorem
+    (triangle-decompositions-nearly-complete-graphs).
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+    - math.PR
+  msc2020:
+    - 05B07
+    - 05C80
+    - 60F05
+    - 05A16
+
+sources:
+  - title: "Parallel Classes, Joint Gaussian Fluctuations, and Second-Order Covariance Laws for Random Steiner Triple Systems"
+    authors:
+      - James Kurz
+    id: "sts-limit-laws-preprint"
+    type: paper
+    location: "Companion repository https://github.com/jameskurz-personal/steiner-triple-systems-limit-laws (paper/ and lean/)"
+    relationship: partial_formalization
+    author_endorsement: participated
