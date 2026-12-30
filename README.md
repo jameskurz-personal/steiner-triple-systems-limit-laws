@@ -48,7 +48,7 @@ From asymptotic triangle-decomposition counts to random-design structure: inside
 
 - **Inputs:** Uses the complete-graph baseline in [`steiner-triple-systems-asymptotics`](https://github.com/jameskurz-personal/steiner-triple-systems-asymptotics) and the $\mathrm{TD}(K_n \setminus F)$ counts and palette estimates from [`triangle-decompositions-nearly-complete-graphs`](https://github.com/jameskurz-personal/triangle-decompositions-nearly-complete-graphs).
 - **Sibling papers:** [`subsystems-random-steiner-triple-systems`](https://github.com/jameskurz-personal/subsystems-random-steiner-triple-systems) covers Fano and planar subsystems, while [`maximum-entropy-design-enumeration`](https://github.com/jameskurz-personal/maximum-entropy-design-enumeration) treats dense irregular hosts and zero-quota faces.
-- **Full catalog:** See [`jameskurz-personal`](https://github.com/jameskurz-personal/jameskurz-personal) for all six research programs.
+- **Full catalog:** See [`jameskurz-personal`](https://github.com/jameskurz-personal/jameskurz-personal) for all seven research programs.
 
 ## About
 
